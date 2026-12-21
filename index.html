@@ -211,7 +211,7 @@ body.haspilot{padding-bottom:90px}
 
 /* participant en direct : pas de navigation, il suit l'animatrice */
 .pstep{font-family:Lexend,sans-serif;font-weight:700;background:var(--skyl);color:var(--ink);padding:.35em .8em;border-radius:999px;font-size:.95rem}
-body.follow #nav,body.follow #folL,body.follow #qrBtn,body.follow #projBtn,body.follow #animBtn{display:none!important}
+body.follow #nav,body.follow #folL,body.follow #qrBtn,body.follow #projBtn{display:none!important}
 body.follow .strip a,body.follow #tl a,body.follow .view a[href^="#"]{display:none}
 .qwait{font-family:Lexend,sans-serif;font-size:1.3rem;font-weight:700;padding:1em;background:#fff;border-radius:16px;text-align:center}
 #v-jeu.qpar #qN,#v-jeu.qown #qA,#v-jeu.qown #qE{display:none}
@@ -678,7 +678,8 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const copy=async(txt,m)=>{try{await navigator.clipboard.writeText(txt);toast(m)}catch(e){toast('Copie refusée : sélectionnez le texte à la main')}};
 
 /* routing */
-const follows=()=>typeof L!=='undefined'&&L.on&&!L.owner;
+const ANIMP=new URLSearchParams(location.search).has('animatrice');
+const follows=()=>!ANIMP&&typeof L!=='undefined'&&L.on&&!L.owner;
 const VIEWS=['meteo','niveaux','jeu','positionnement','preuves','dossier','oral','timeline','synthese'];
 function route(){if(follows()&&L.st.v&&VIEWS.includes(L.st.v)&&location.hash.slice(1)!==L.st.v){location.hash=L.st.v;return}const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'meteo';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='synthese')synth();L.route(v);if(v==='preuves'||v==='meteo')requestAnimationFrame(()=>{p1.fit();p2.fit()});window.scrollTo(0,0)}
 addEventListener('hashchange',route);
@@ -1009,7 +1010,15 @@ $('fol').addEventListener('change',()=>{if($('fol').checked)applyState()});
 /* ---- Firebase (version hébergée, GitHub Pages…) ----
    Collez ici la configuration de votre application web Firebase (Console Firebase > Paramètres du projet > Vos applications) ; elle doit contenir databaseURL (Realtime Database).
    Laissez null pour une application 100 % personnelle, sans direct. */
-const FIREBASE_CONFIG=null;
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyC0F4oKM5CJfS0EADr0v_ZckBWIIHaN0Ts",
+  authDomain:"operation-ia-d0dc3.firebaseapp.com",
+  databaseURL:"https://operation-ia-d0dc3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"operation-ia-d0dc3",
+  storageBucket:"operation-ia-d0dc3.firebasestorage.app",
+  messagingSenderId:"35373951609",
+  appId:"1:35373951609:web:7dc1d98be605f6028742a8"
+};
 const FIREBASE_SESSION='webinaire'; /* changez ce nom pour repartir d'une session vide */
 try{if(new URLSearchParams(location.search).has('nouveaucode'))localStorage.removeItem('capexpert-code')}catch(e){}
 const loadJs=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
@@ -1023,7 +1032,8 @@ async function firebaseDb(){
  let code='';try{code=localStorage.getItem('capexpert-code')||''}catch(e){}
  const anim=new URLSearchParams(location.search).has('animatrice');
  if(anim&&!code){const b=$('animBtn');b.hidden=false;b.onclick=()=>{$('codeOv').hidden=false;$('codeIn').focus()};
-  $('codeGo').onclick=()=>{const v=$('codeIn').value.trim();if(!v)return;try{localStorage.setItem('capexpert-code',v)}catch(e){}location.reload()};
+  $('codeGo').onclick=()=>{const v=$('codeIn').value.replace(/\s+/g,'');if(!v)return;try{localStorage.setItem('capexpert-code',v)}catch(e){}location.replace(location.pathname+'?animatrice'+location.hash)};
+  $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('codeGo').click()};
   $('codeNo').onclick=()=>{$('codeOv').hidden=true}}
  /* Realtime Database : capexpert/state (k secret + pub lisible) et capexpert/g/<génération>/<meteo|votes|pos|sondage>/<id> */
  const root=firebase.database().ref('capexpert');
