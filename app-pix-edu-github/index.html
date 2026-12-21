@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap Expert Pix+ Édu</title>
+<meta name="claude:search" content="Application d'entraînement pour préparer le volet 2 de la certification Pix+ Édu au niveau Expert : brise-glace météo avec dessin, comprendre les niveaux du CRCN-Édu, duel Avancé ou Expert sur les 16 compétences avec un verdict du niveau à viser. Une timeline de janvier à juin avec un sondage sur le passage de l'oral. L'animatrice pilote les écrans, les participants rejoignent par QR code, carte de preuves d'une séance, checklist du dossier et entraînement à l'oral chronométré. Interface claire, fond blanc et ciel bleu, données gardées dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1b1f2a;--soft:#5a6170;--line:#dfe3ea;--sky:#1f5fd6;--skyl:#e8f0ff;--sun:#ffc93c;--sunl:#fff4d1;--coral:#ff5a4e;--coral-l:#ffe6e3;--grass:#2f9e5b;--grass-l:#e3f5ea;--card:#f7f8fb}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px;scroll-padding-top:120px}
+html.proj{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2rem,4.5vw,3.1rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.2rem}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--sky)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:.45em 1em;font-weight:700}
+button:hover{border-color:var(--sky)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.pri:hover{background:#174bb0}
+input[type=text],input[type=url],textarea{width:100%;font-size:max(16px,1rem);padding:.6em .8em;border:2px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:5.5em;resize:vertical}
+label{font-weight:700;display:block;margin:.8em 0 .3em}
+.hint{color:var(--soft);font-size:.9rem;font-weight:400}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+.brand{font-family:Lexend,sans-serif;font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px;flex:1}
+.brand svg{width:36px;height:36px;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:.55em .9em;border-radius:12px 12px 0 0;font-weight:700;border-bottom:4px solid transparent}
+nav a[aria-current=page]{border-bottom-color:var(--sky);color:var(--sky);background:var(--skyl)}
+section.view{display:none}section.view.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:.4em 1em;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wx{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:1em 0}
+.wx button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:.7em .9em;border-radius:16px;font-weight:400;line-height:1.25}
+.wx button b{font-family:Lexend,sans-serif;font-size:1.05rem}
+.wx button[aria-pressed=true]{border-color:var(--sky);background:var(--skyl);box-shadow:0 0 0 2px var(--sky) inset}
+.scene{width:100%;border-radius:24px;display:block;aspect-ratio:4/3;background:#bfe0ff}
+.say{font-family:Lexend,sans-serif;font-size:1.4rem;margin-top:.6em;min-height:1.5em}
+.strip{background:var(--sun);color:var(--ink)}
+.strip .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.strip p{margin:0;font-size:1.1rem;max-width:none;flex:1 1 400px}
+.strip b{font-family:Lexend,sans-serif}
+.card{background:var(--card);border-radius:20px;padding:clamp(16px,2.5vw,28px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.padc{width:100%;aspect-ratio:16/9;background:#fff;border:2px dashed #b9c2d3;border-radius:16px;touch-action:none;display:block;cursor:crosshair}
+.prompt{font-family:Lexend,sans-serif;font-size:1.25rem;margin:.2em 0 .6em}
+.cloud{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:center;padding:18px;min-height:150px;background:linear-gradient(#e8f0ff,#fff);border-radius:20px}
+.cloud span{font-family:Lexend,sans-serif;font-weight:700;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin:1.2em 0}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.step{border-radius:18px 18px 6px 6px;padding:14px;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end}
+.step h3{margin-bottom:.3em}.step p{font-size:.95rem;margin:0}
+.s1{background:#eef1f6;min-height:200px}.s2{background:#dfe9ff;min-height:240px}.s3{background:#bcd3ff;min-height:285px}.s4{background:var(--sky);color:#fff;min-height:330px}
+.quiz{display:grid;gap:14px}
+.qtext{font-size:1.3rem;font-family:Lexend,sans-serif;line-height:1.3;background:#fff;border-radius:16px;padding:18px;border:2px solid var(--line)}
+.fb{padding:12px 16px;border-radius:14px;display:none}.fb.ok{display:block;background:var(--grass-l)}.fb.ko{display:block;background:var(--coral-l)}
+.big{font-family:Lexend,sans-serif;font-size:2.4rem;font-weight:700;line-height:1}
+.dom{margin:1.5em 0 .5em;display:flex;align-items:center;gap:10px}
+.dom i{width:14px;height:14px;border-radius:4px;flex:none}
+.comp{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.comp h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.comp h3 small{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;color:var(--soft);font-size:.9rem}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.lv{grid-template-columns:minmax(0,1fr)}}
+.lv button{text-align:left;font-weight:400;font-size:.92rem;line-height:1.35;display:flex;flex-direction:column;gap:4px;padding:10px 12px;align-items:flex-start}
+.lv button b{font-family:Lexend,sans-serif;font-size:1rem}
+.lv button[aria-pressed=true]{background:var(--skyl);border-color:var(--sky);box-shadow:0 0 0 2px var(--sky) inset}
+.lv button.ex[aria-pressed=true]{background:var(--sky);color:#fff}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:.95rem}
+.track{height:20px;border-radius:10px;background:#eef1f6;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:10px}
+.track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#fff calc(25% - 2px) 25%)}
+.sticky{position:sticky;top:120px}
+.verdict{border-radius:18px;padding:16px 18px;margin:14px 0 10px;background:#fff;border:2px solid var(--line)}
+.verdict h3{font-size:1.35rem;margin-bottom:.3em}
+.verdict.ex{background:var(--sky);border-color:var(--sky);color:#fff}
+.verdict.av{background:var(--sunl);border-color:var(--sun)}
+.verdict.co{background:var(--coral-l);border-color:var(--coral)}
+.verdict p{margin:.3em 0 0;font-size:.95rem}
+.lv.duel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:560px){.lv.duel{grid-template-columns:minmax(0,1fr)}}
+.below{margin-top:8px;min-height:40px;font-weight:400;font-size:.9rem;padding:.3em .9em}
+.below[aria-pressed=true]{background:var(--coral-l);border-color:var(--coral);font-weight:700}
+@media(max-width:860px){.sticky{position:static}}
+.side{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tile{border-radius:12px;padding:8px;font-size:.85rem;line-height:1.2;min-height:62px;background:#eef1f6;color:var(--soft)}
+.tile b{display:block;font-family:Lexend,sans-serif;font-size:1rem;color:var(--ink)}
+.tile.on{background:var(--grass);color:#fff}.tile.on b{color:#fff}
+.tile.sel{background:var(--sky);color:#fff}.tile.sel b{color:#fff}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}
+.cchips button{border-radius:999px;font-weight:400;padding:.3em .8em;font-size:.92rem}
+.cchips button[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff;font-weight:700}
+.note{border-left:6px solid var(--sun);background:var(--sunl);padding:12px 16px;border-radius:0 14px 14px 0;margin:1em 0}
+.note.red{border-color:var(--coral);background:var(--coral-l)}
+.check{display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;background:var(--card);padding:12px 14px;border-radius:14px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--grass)}
+.check label:has(input:checked){background:var(--grass-l)}
+.plan{display:grid;gap:6px;margin:1em 0}
+.plan div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+.plan span.pg{font-family:Lexend,sans-serif;font-weight:700;color:var(--sky)}
+.clock{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(18px,3vw,32px);text-align:center}
+.clock .t{font-family:Lexend,sans-serif;font-size:clamp(4rem,12vw,7.5rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.clock .ph{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.clock .ph button{background:transparent;color:#fff;border-color:#59606f}
+.clock .ph button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.clock .ctl{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.clock .ctl button{background:#fff;color:var(--ink);border-color:#fff}
+.clock .prog{height:10px;border-radius:5px;background:#3a404d;margin-top:14px;overflow:hidden}
+.clock .prog i{display:block;height:100%;background:var(--sun);width:0}
+.clock.late .t{color:var(--coral)}
+.qcard{background:var(--sun);border-radius:24px;padding:clamp(20px,3vw,36px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.qcard .th{font-weight:700;font-size:.95rem}
+.qcard .qq{font-family:Lexend,sans-serif;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.25}
+@media (prefers-reduced-motion:no-preference){.qcard.flip{animation:fl .35s ease}@keyframes fl{from{transform:translateY(10px) rotate(-1deg);opacity:.2}to{transform:none;opacity:1}}}
+pre.out{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:18px;font:0.95rem/1.5 "Atkinson Hyperlegible",sans-serif;max-height:70vh;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sitbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sitbar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{background:var(--skyl);font-size:.92rem;color:var(--soft)}
+.top{flex-wrap:wrap}
+.live{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;background:#b9c2d3;flex:none}.dot.on{background:var(--grass)}
+.fol{display:flex;gap:8px;align-items:center;margin:0;font-size:.9rem}.fol input{width:22px;height:22px;accent-color:var(--sky)}
+[hidden]{display:none!important}
+.ov{position:fixed;inset:0;background:#1b1f2acc;z-index:20;display:grid;place-items:center;padding:16px}
+.ovb{background:#fff;border-radius:24px;padding:clamp(20px,4vw,40px);text-align:center;max-width:520px;width:100%}
+.qrbox{display:grid;place-items:center;margin:10px auto;padding:14px;background:#fff;border:3px solid var(--sky);border-radius:18px;width:max-content;max-width:100%}
+.qrbox img,.qrbox canvas{width:min(320px,70vw)!important;height:auto!important;display:block}
+.url{font-size:.95rem;overflow-wrap:anywhere;color:var(--soft)}
+.wxc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.wxc span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:.25em .9em;font-weight:700}
+.tally{display:grid;gap:8px;margin-top:4px}
+.tally .bar{grid-template-columns:5em minmax(0,1fr) 3em}
+.grp{margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}
+.vd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.vd span{border-radius:999px;padding:.2em .8em;font-size:.9rem;font-weight:700;background:#fff;border:2px solid var(--line)}
+.tl{list-style:none;padding:0;margin:1.2em 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:4px;background:var(--line);border-radius:2px}
+.tl li{position:relative;padding:0 0 18px 60px}
+.tl li input{position:absolute;left:8px;top:14px;width:30px;height:30px;accent-color:var(--grass);margin:0;cursor:pointer}
+.tl .tc{background:var(--card);border-radius:18px;padding:14px 18px;border:2px solid transparent}
+.tl li.now .tc{border-color:var(--sky);background:var(--skyl)}
+.tl li.done .tc{background:var(--grass-l)}
+.tl .m{font-family:Lexend,sans-serif;font-weight:700;color:var(--sky);font-size:.95rem}
+.tl li.now .m::after{content:" · c'est maintenant";color:var(--coral)}
+.tl h3{margin:.15em 0 .3em}.tl p{margin:0 0 .4em;font-size:.97rem}
+.tl a{font-weight:700;font-size:.95rem}
+.poll{margin-top:16px;background:var(--sunl)}
+.pollb{display:grid;gap:8px}
+.pollb button{text-align:left;font-size:1.05rem}
+.pollb button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.rays{transform-origin:300px 80px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.drop{animation:fall 1s linear infinite}@keyframes fall{from{transform:translateY(-14px)}to{transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5fd6"/><circle cx="26" cy="14" r="7" fill="#ffc93c"/><path d="M8 27a6 6 0 0 1 6-6 7 7 0 0 1 13 2 4.5 4.5 0 0 1 0 9H13a5 5 0 0 1-5-5z" fill="#fff"/></svg>Cap Expert · Pix+ Édu</div>
+    <span class="live" id="live"><i class="dot" id="dot"></i><span id="liveTxt">Mode personnel</span></span>
+    <label class="fol" id="folL" hidden><input type="checkbox" id="fol" checked> Suivre l'animatrice</label>
+    <button id="animBtn" hidden>Connexion animatrice</button>
+    <button id="endBtn" hidden>Terminer le direct</button>
+    <button id="qrBtn">Rejoindre · QR code</button>
+    <button id="projBtn" aria-pressed="false" title="Agrandit tout le texte pour l'écran partagé">Mode projection</button>
+  </div>
+  <nav id="nav" aria-label="Étapes">
+    <a href="#meteo">Météo</a>
+    <a href="#niveaux">Les niveaux</a>
+    <a href="#positionnement">Avancé ou Expert ?</a>
+    <a href="#preuves">Carte de preuves</a>
+    <a href="#dossier">Mon dossier</a>
+    <a href="#oral">L'oral</a>
+    <a href="#timeline">Ma timeline</a>
+    <a href="#synthese">Ma synthèse</a>
+  </nav>
+</header>
+
+<main>
+<!-- MÉTÉO -->
+<section class="view" id="v-meteo">
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h1>Quel temps fait‑il sur votre préparation ?</h1>
+      <p>Choisissez la météo qui ressemble le plus à votre état d'esprit face au volet 2, puis ajoutez un mot. Partagez‑le dans le chat de la visio.</p>
+      <div class="wx" id="wx"></div>
+      <label for="mot">Mon mot du jour</label>
+      <input type="text" id="mot" maxlength="60" placeholder="Par exemple : curieuse, débordé, prêt à me lancer…">
+    </div>
+    <div>
+      <svg class="scene" id="scene" viewBox="0 0 400 300" role="img" aria-label="Paysage météo">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0" stop-color="#3d8bff"/><stop id="sk2" offset="1" stop-color="#bfe0ff"/></linearGradient>
+          <linearGradient id="sunG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb21c"/></linearGradient>
+          <clipPath id="clipS"><rect width="400" height="300" rx="0"/></clipPath>
+        </defs>
+        <g clip-path="url(#clipS)">
+        <rect width="400" height="300" fill="url(#skyG)"/>
+        <g id="g-rainbow" opacity="0">
+          <path d="M40 260a160 160 0 0 1 320 0" fill="none" stroke="#ff5a4e" stroke-width="12"/>
+          <path d="M52 260a148 148 0 0 1 296 0" fill="none" stroke="#ffa53c" stroke-width="12"/>
+          <path d="M64 260a136 136 0 0 1 272 0" fill="none" stroke="#ffd93c" stroke-width="12"/>
+          <path d="M76 260a124 124 0 0 1 248 0" fill="none" stroke="#4cc27a" stroke-width="12"/>
+          <path d="M88 260a112 112 0 0 1 224 0" fill="none" stroke="#3d8bff" stroke-width="12"/>
+          <path d="M100 260a100 100 0 0 1 200 0" fill="none" stroke="#7a5cff" stroke-width="12"/>
+        </g>
+        <g id="g-sun">
+          <g class="rays" stroke="#ffd34d" stroke-width="7" stroke-linecap="round">
+            <path d="M300 22v-14M300 138v14M242 80h-14M358 80h14M259 39l-10-10M341 121l10 10M341 39l10-10M259 121l-10 10"/>
+          </g>
+          <circle cx="300" cy="80" r="44" fill="url(#sunG)"/>
+          <path d="M270 62a40 40 0 0 1 26-22" stroke="#fff6c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="g-c1">
+          <ellipse cx="150" cy="122" rx="78" ry="10" fill="#000" opacity=".08"/>
+          <path class="cf" d="M80 110a28 28 0 0 1 30-28 40 40 0 0 1 74-6 30 30 0 0 1 36 34z" fill="#fff"/>
+          <path class="cs" d="M80 110h140a30 30 0 0 1-4 0c-30 8-110 8-136 0z" fill="#d7e1ef"/>
+        </g>
+        <g id="g-c2">
+          <path class="cf" d="M230 150a24 24 0 0 1 26-24 34 34 0 0 1 64-4 26 26 0 0 1 30 28z" fill="#fff"/>
+          <path class="cs" d="M230 150h120c-26 7-96 7-120 0z" fill="#d7e1ef"/>
+        </g>
+        <g id="g-rain" stroke="#3d74d6" stroke-width="4" stroke-linecap="round">
+          <g class="drop"><path d="M100 128l-6 16M130 132l-6 16M160 128l-6 16M190 134l-6 16"/></g>
+          <g class="drop" style="animation-delay:-.5s"><path d="M115 152l-6 16M145 156l-6 16M175 152l-6 16M255 160l-6 16M285 164l-6 16M315 160l-6 16"/></g>
+        </g>
+        <path id="g-bolt" d="M182 112l-22 44h20l-12 36 36-50h-20l14-30z" fill="#ffd93c" stroke="#e5a400" stroke-width="2"/>
+        <path d="M0 230c60-30 130-34 200-14s140 16 200-8v92H0z" fill="#4cc27a"/>
+        <path d="M0 250c80-20 150-10 220 6s130 10 180-4v48H0z" fill="#2f9e5b"/>
+        <g id="school">
+          <ellipse cx="96" cy="246" rx="52" ry="6" fill="#1f6e3f" opacity=".5"/>
+          <rect x="52" y="196" width="88" height="50" fill="#fff4e6"/>
+          <rect x="96" y="196" width="44" height="50" fill="#f1dfc6"/>
+          <path d="M46 198l50-30 50 30z" fill="#ff5a4e"/><path d="M96 168l50 30h-50z" fill="#d9443a"/>
+          <rect x="88" y="218" width="16" height="28" fill="#1f5fd6"/>
+          <rect x="60" y="206" width="18" height="14" fill="#7fb0ff"/><rect x="114" y="206" width="18" height="14" fill="#6aa0f0"/>
+          <path d="M96 168v-22" stroke="#1b1f2a" stroke-width="2"/><path d="M96 146h16l-4 5 4 5H96z" fill="#1f5fd6"/>
+        </g>
+        <g id="g-fog" fill="#fff" opacity="0">
+          <rect x="-20" y="150" width="300" height="18" rx="9" opacity=".8"/><rect x="120" y="182" width="320" height="18" rx="9" opacity=".75"/><rect x="-10" y="214" width="280" height="18" rx="9" opacity=".8"/><rect x="60" y="118" width="300" height="16" rx="8" opacity=".6"/>
+        </g>
+        </g>
+      </svg>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+  </div></div>
+
+  <div class="band strip"><div class="wrap">
+    <p><b>Préparez dès maintenant, même si vous ne passez pas cette année.</b> Une séance analysée et une carte de preuves serviront dans tous les cas : pour le dossier, pour vos collègues, pour votre pratique.</p>
+    <a class="pri" style="text-decoration:none;padding:.7em 1.2em;border-radius:12px;font-weight:700;color:#fff;background:var(--ink)" href="#niveaux">Commencer</a>
+  </div></div>
+
+  <div class="band"><div class="wrap grid2" style="align-items:start">
+    <div class="card">
+      <h2>Dessiner en une minute</h2>
+      <p class="prompt" id="dPrompt"></p>
+      <div class="tools" id="tools1"></div>
+      <canvas class="padc" id="pad1" aria-label="Zone de dessin"></canvas>
+      <p class="hint" style="margin-top:8px">Le dessin reste sur votre appareil. Montrez‑le en partageant votre écran ou à la caméra.</p>
+    </div>
+    <div>
+      <h2>Le ciel du groupe</h2>
+      <div id="manualCloud">
+      <p>Pour l'animatrice : collez ici les mots reçus dans le chat (séparés par des virgules ou des retours à la ligne). Les mots repris plusieurs fois grossissent.</p>
+      <textarea id="groupWords" placeholder="Collez les mots du chat ici"></textarea>
+      <div class="row" style="margin:10px 0"><button id="cloudDemo">Exemple</button><button id="cloudClear">Effacer</button></div>
+      </div>
+      <p id="liveCloudTxt" hidden>Les météos et les mots de chacun arrivent ici en direct, sans les noms.</p>
+      <div class="wxc" id="wxCount"></div>
+      <div class="cloud" id="cloud" aria-live="polite"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- NIVEAUX -->
+<section class="view" id="v-niveaux">
+  <div class="band"><div class="wrap">
+    <h1>D'Avancé à Expert, ce qui change vraiment</h1>
+    <p>Les quatre niveaux du CRCN‑Édu (annexe 2 du texte publié au JO). Le jury du volet 2 confirme votre niveau du volet 1, ou vous rétrograde d'un niveau si la maîtrise n'est pas démontrée en situation.</p>
+    <div class="steps">
+      <div class="step s1"><h3>Initié</h3><p>Mobilise le numérique en s'appuyant sur les personnes ressources. Questionne ses choix.</p></div>
+      <div class="step s2"><h3>Confirmé</h3><p>S'empare du numérique dans le cadre ordinaire du métier. Prend en compte la diversité des publics. Argumente ses choix.</p></div>
+      <div class="step s3"><h3>Avancé</h3><p>Utilise le numérique de manière diversifiée. Sa maîtrise des savoirs permet une analyse réflexive riche.</p></div>
+      <div class="step s4"><h3>Expert</h3><p>Usage critique, ciblé et adapté aux contextes et aux besoins. Accompagne, inspire et soutient ses pairs.</p></div>
+    </div>
+    <div class="note"><b>Le mot‑clé du niveau Expert dans la grille du jury :</b> « impulser une dynamique collective de formation et/ou d'accompagnement… dans mon établissement ». Il revient pour les compétences 3.1 à 4.3. Ajoutez à cela les modèles théoriques (SAMR, TPACK) en 1.5 et la capacité à proposer des formations en 1.4.</div>
+  </div></div>
+  <div class="band" style="background:var(--skyl)"><div class="wrap grid2" style="align-items:start">
+    <div>
+      <h2>Jeu : Avancé ou Expert ?</h2>
+      <p>Chaque phrase vient de la grille de descripteurs du jury. À quel niveau correspond‑elle ? Idéal à faire en groupe : chacun répond dans le chat avant de cliquer.</p>
+      <div class="row"><span class="big" id="qScore">0/0</span><span class="hint">bonnes réponses</span></div>
+      <p class="hint" style="margin-top:1em">Astuce : à Expert, on ne fait plus seulement pour soi, on organise, on forme, on accompagne les autres.</p>
+    </div>
+    <div class="quiz">
+      <div class="hint" id="qComp"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="row"><button class="pri" id="qA">Avancé</button><button class="pri" id="qE">Expert</button><button id="qN">Phrase suivante</button></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <div id="qLive" hidden><div class="tally" id="tally"></div><div class="row" style="margin-top:8px" id="qOwn"><button id="qRev">Révéler la réponse</button></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- POSITIONNEMENT -->
+<section class="view" id="v-positionnement">
+  <div class="band"><div class="wrap side">
+    <div>
+      <h1>Avancé ou Expert : quel niveau viser ?</h1>
+      <p>Pour chaque compétence, lisez les deux phrases et cliquez sur celle qui vous décrit vraiment aujourd'hui. Les niveaux sont cumulatifs : Expert inclut Avancé. Votre verdict s'affiche à droite.</p>
+      <div class="row" role="group" aria-label="Affichage" style="margin:.4em 0 .2em"><button id="mDuel" class="chip" aria-pressed="true">Duel Avancé / Expert</button><button id="mFull" class="chip" aria-pressed="false">Grille complète (4 niveaux)</button></div>
+      <div id="comps"></div>
+    </div>
+    <div class="sticky">
+      <div class="card">
+        <h2>Mon profil</h2>
+        <div class="row" style="gap:18px;margin-bottom:10px"><div><span class="big" id="nbEx">0</span> <span class="hint">sur 16 à Expert</span></div><div><span class="big" id="nbDone">0</span> <span class="hint">positionnées</span></div></div>
+        <div class="bars" id="bars"></div>
+        <p class="hint" style="margin-top:10px">Chaque barre va jusqu'à Expert (bout de la barre).</p>
+        <div id="verdict" class="verdict"></div>
+        <p class="hint">Le jury part du niveau obtenu au volet 1 : il le confirme, ou certifie le niveau inférieur si la maîtrise n'est pas démontrée en situation. Préparer Expert ne fait donc rien perdre : une démonstration solide d'Avancé reste acquise.</p>
+        <div class="note red" id="weak" style="display:none"></div>
+        <div class="grp" id="grp" hidden><h3>Le groupe en direct</h3><p class="hint" id="grpN"></p><div class="vd" id="grpVd"></div><div class="bars" id="grpBars"></div><div class="row" style="margin-top:12px"><button id="grpReset">Effacer les réponses du groupe</button></div><p class="hint">Efface aussi la météo, les votes et le sondage.</p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PREUVES -->
+<section class="view" id="v-preuves">
+  <div class="band"><div class="wrap">
+    <h1>Ma carte de preuves</h1>
+    <p>Décrivez jusqu'à trois situations réellement vécues (séance de classe ou action de formation), puis reliez‑les aux compétences qu'elles démontrent. Choisissez ensuite celle qui portera votre dossier.</p>
+    <div class="note"><b>À garder en tête :</b> le jury juge <b>une seule séance</b>, en situation, avec des traces de ce que les élèves (ou les stagiaires) ont réellement fait. Il ne note pas chaque compétence, il regarde la situation dans son ensemble.</div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap side">
+    <div>
+      <div class="sitbar" id="sitbar"></div>
+      <div class="card">
+        <label for="s_titre">Titre de la situation</label>
+        <input type="text" id="s_titre" data-f="titre" placeholder="Par exemple : Enquête sur une fausse information en CM2">
+        <label for="s_contexte">Contexte <span class="hint">niveau, discipline, effectif, matériel, durée</span></label>
+        <textarea id="s_contexte" data-f="contexte"></textarea>
+        <label for="s_obj">Objectifs et démarche pédagogique</label>
+        <textarea id="s_obj" data-f="obj"></textarea>
+        <label for="s_outils">Outils et ressources mobilisés <span class="hint">et pourquoi ceux‑là</span></label>
+        <textarea id="s_outils" data-f="outils"></textarea>
+        <label for="s_div">Prise en compte de la diversité des publics</label>
+        <textarea id="s_div" data-f="div"></textarea>
+        <label for="s_traces">Traces des élèves ou stagiaires <span class="hint">liens, captures, productions, résultats</span></label>
+        <textarea id="s_traces" data-f="traces"></textarea>
+        <label for="s_ecarts">Écarts, imprévus et ajustements</label>
+        <textarea id="s_ecarts" data-f="ecarts"></textarea>
+        <label for="s_coll">Dynamique collective <span class="hint">ce que j'ai partagé, avec qui, comment j'ai accompagné des collègues</span></label>
+        <textarea id="s_coll" data-f="coll"></textarea>
+        <label>Compétences démontrées par cette situation</label>
+        <div class="cchips" id="cchips"></div>
+        <div class="row" style="margin-top:16px"><button class="pri" id="chooseSit">Choisir cette situation pour mon dossier</button><button id="clearSit">Vider cette situation</button></div>
+        <h3 style="margin-top:1.5em">Croquis du dispositif</h3>
+        <p class="hint">Plan de la salle, organisation des groupes, enchaînement des temps : dessinez ce que le jury doit se représenter.</p>
+        <div class="tools" id="tools2"></div>
+        <canvas class="padc" id="pad2" aria-label="Croquis du dispositif"></canvas>
+      </div>
+    </div>
+    <div class="sticky">
+      <div class="card">
+        <h2>Couverture</h2>
+        <p class="hint">En vert : compétences reliées à au moins une situation. En bleu : celles de la situation choisie pour le dossier.</p>
+        <div id="tiles"></div>
+        <div id="gaps"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- DOSSIER -->
+<section class="view" id="v-dossier">
+  <div class="band"><div class="wrap grid2" style="align-items:start">
+    <div>
+      <h1>Mon dossier, prêt pour le jury ?</h1>
+      <p>Dossier écrit de 10 pages maximum, ou format numérique ou vidéo synthétique, déposé avant l'oral. Le jury le lit en amont : l'oral ne doit pas le répéter.</p>
+      <div class="row" style="margin:1em 0"><span class="big" id="ckScore">0/0</span><span class="hint">points vérifiés</span></div>
+      <div class="check" id="check"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Un plan possible en 10 pages</h2>
+        <div class="plan" id="plan"></div>
+        <p class="hint">Proposition indicative, à adapter. Gardez une cohérence entre objectifs, situation décrite et traces.</p>
+      </div>
+      <div class="note"><b>Traces acceptées</b> (exemples du document jury) : capture ou lien vers une activité collaborative, badge M@gistère, copies d'écran d'activités, supports adaptés, extrait du cahier de textes et de la progression, photo de la classe, campagne Pix Orga.</div>
+      <div class="note red"><b>Droit à l'image et RGPD :</b> floutez visages et noms des élèves sur les traces, et vérifiez les autorisations.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ORAL -->
+<section class="view" id="v-oral">
+  <div class="band"><div class="wrap grid2" style="align-items:start">
+    <div>
+      <h1>S'entraîner à l'oral</h1>
+      <p>45 minutes en visio : 15 minutes d'analyse critique de la séance, puis 30 minutes d'échange avec le jury. Pas de présentation du parcours, il est déjà dans le dossier.</p>
+      <div class="clock" id="clock">
+        <div class="ph"><button id="ph0" aria-pressed="true">Analyse · 15 min</button><button id="ph1" aria-pressed="false">Questions · 30 min</button></div>
+        <div class="t" id="tm" aria-live="off">15:00</div>
+        <div class="prog"><i id="tp"></i></div>
+        <div class="ctl"><button id="tGo">Démarrer</button><button id="tRs">Remettre à zéro</button></div>
+      </div>
+    </div>
+    <div>
+      <h2>Tirer une question du jury</h2>
+      <div class="chips" id="themes" style="margin-bottom:10px"></div>
+      <div class="row" style="margin-bottom:12px"><button class="pri" id="draw">Tirer une question</button><button id="weakOnly" aria-pressed="false">Cibler mes points faibles</button></div>
+      <div class="qcard" id="qcard"><div class="th" id="qth">Choisissez des thèmes, puis tirez une question.</div><div class="qq" id="qq">Pourquoi avoir choisi le numérique pour cette séance plutôt qu'une autre modalité ?</div><div class="hint" style="color:var(--ink)" id="qtip"></div></div>
+      <p class="hint" style="margin-top:8px">Questions d'entraînement rédigées à partir des thèmes annoncés aux candidats dans le document jury. Ce ne sont pas des questions officielles.</p>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--skyl)"><div class="wrap">
+    <h2>Les 15 minutes d'analyse critique : la trame</h2>
+    <div class="plan" id="trame" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));display:grid"></div>
+    <div class="note"><b>Les deux conseils du jury :</b> se détacher du texte du dossier (pas de paraphrase), et ne pas se focaliser sur l'usage de l'outil mais sur l'analyse critique de la structuration pédagogique.</div>
+  </div></div>
+</section>
+
+<!-- TIMELINE -->
+<section class="view" id="v-timeline">
+  <div class="band"><div class="wrap side">
+    <div>
+      <h1>De janvier à juin, pas à pas</h1>
+      <p>Huit étapes pour être prêt en fin d'année scolaire, en commençant en janvier. Cochez au fur et à mesure : votre avancée reste sur votre appareil. Les dates de dépôt et d'oral sont celles de votre convocation.</p>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div class="sticky">
+      <div class="card">
+        <h2>Mon avancée</h2>
+        <div class="row"><span class="big" id="tlN">0/8</span><span class="hint">étapes faites</span></div>
+        <div class="track" style="margin:12px 0"><i id="tlBar" style="width:0;background:var(--grass)"></i></div>
+        <p class="hint">Rien n'est perdu si vous reportez : la séance analysée, les traces et le partage avec vos collègues serviront l'an prochain, et dans votre pratique dès maintenant.</p>
+      </div>
+      <div class="card poll">
+        <h2>Et vous, allez‑vous passer l'oral cette année ?</h2>
+        <p class="hint" id="pollHint">Réponse sans nom, modifiable à tout moment.</p>
+        <div class="pollb" id="pollB">
+          <button data-r="oui" aria-pressed="false">Oui, je me lance</button>
+          <button data-r="peutetre" aria-pressed="false">Peut‑être</button>
+          <button data-r="non" aria-pressed="false">Pas cette année</button>
+        </div>
+        <div id="pollRes" hidden><h3 style="margin-top:1em">Réponses du groupe</h3><div class="tally" id="pollT"></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SYNTHÈSE -->
+<section class="view" id="v-synthese">
+  <div class="band"><div class="wrap">
+    <h1>Ma synthèse</h1>
+    <p>Tout ce que vous avez saisi, réuni en un texte à copier dans un document, un mail ou votre brouillon de dossier. Vos données restent dans ce navigateur : rien n'est envoyé.</p>
+    <div class="row" style="margin-bottom:12px"><button class="pri" id="cpSyn">Copier la synthèse</button><button id="cpJson">Copier mes données (sauvegarde)</button><button id="impBtn">Restaurer une sauvegarde</button><button id="wipe">Tout effacer</button></div>
+    <div id="impBox" style="display:none;margin-bottom:12px"><label for="impTxt">Collez votre sauvegarde</label><textarea id="impTxt"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impGo">Restaurer</button></div></div>
+    <div id="wipeBox" class="note red" style="display:none">Effacer toutes vos saisies et vos dessins sur cet appareil ? <div class="row" style="margin-top:8px"><button id="wipeGo" style="border-color:var(--coral)">Oui, tout effacer</button><button id="wipeNo">Annuler</button></div></div>
+    <pre class="out" id="syn"></pre>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p><b>Vos données.</b> En direct, votre météo, vos votes au jeu, votre positionnement et votre réponse au sondage sont partagés avec le groupe sans votre nom. Votre carte de preuves, votre dossier, vos dessins et votre synthèse restent sur votre appareil.</p>
+  <p><b>Sources.</b> Cadre CRCN‑Édu et descriptif des niveaux : annexes 1 et 2 publiées au Journal officiel. Format de l'épreuve : fiche Pix+ Édu. Grille de descripteurs, conseils et thèmes de questions : document de cadrage du jury national (DNE/DGESCO, 26/08/2022, phase pilote). Ce dernier peut avoir évolué : le texte du JO et la fiche Pix font foi. Accompagnement : votre DANE ou DRANE.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="ov" id="codeOv" hidden><div class="ovb" role="dialog" aria-modal="true" aria-labelledby="codeT">
+  <h2 id="codeT">Code animatrice</h2>
+  <p>Saisissez le code de pilotage. Il reste enregistré sur cet appareil.</p>
+  <input type="text" id="codeIn" autocomplete="off" spellcheck="false">
+  <div class="row" style="justify-content:center;margin-top:12px"><button id="codeNo">Annuler</button><button class="pri" id="codeGo">Valider</button></div>
+</div></div>
+<div class="ov" id="qrOv" hidden><div class="ovb" role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <h2 id="qrT">Flashez pour rejoindre</h2>
+  <div id="qrBox" class="qrbox"></div>
+  <p class="url" id="qrUrl"></p>
+  <div class="row" style="justify-content:center"><button id="qrCopy">Copier le lien</button><button class="pri" id="qrClose">Fermer</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const C=[
+ {id:'1.1',d:1,t:'Communiquer',L:["Utiliser un outil ou un service numérique institutionnel pour communiquer.","Communiquer avec différents canaux (ENT…) pour préparer ou faire vivre un projet (autre classe, artiste, écrivain…).","Communiquer par messagerie instantanée ou visio et sélectionner les outils adaptés au contexte et à la situation de communication.","Conseiller à un groupe de personnes différentes stratégies et attitudes selon le contexte d'usage et les interlocuteurs."]},
+ {id:'1.2',d:1,t:'Collaborer',L:["Utiliser les fonctions de partage de l'ENT de l'école ou de l'établissement.","Utiliser un dispositif d'écriture collaborative adapté à un projet pour partager des idées et coproduire.","Utiliser des outils en ligne de suivi de projet : documents partagés, listes de tâches, cartes mentales, publication collaborative.","Paramétrer et animer un environnement de collaboration pour planifier un projet (agenda partagé, planification de tâches, carte heuristique…)."]},
+ {id:'1.3',d:1,t:'Se former, développer une veille',L:["Faire une recherche pour s'informer et se former.","Naviguer en autonomie dans un document, un site ou un portail, repérer et interpréter des informations précises.","Mener une veille professionnelle avec options avancées, citer et évaluer ses sources, créer des alertes ou utiliser des flux RSS.","Automatiser le processus de veille pour le développement professionnel, mettre en place des outils de curation."]},
+ {id:'1.4',d:1,t:'Numérique sûr et responsable',L:["Comprendre la nécessité d'un comportement éco‑responsable et protéger simplement les données personnelles.","Comprendre l'identité numérique, paramétrer un profil, connaître le droit à l'image, le droit d'auteur et le RGPD.","Protéger son e‑réputation, gérer son identité numérique publique, connaître le registre de traitement, le responsable de traitement et le DPD.","Définir des stratégies de protection, connaître les droits sur les données personnelles et proposer des formations sur les enjeux du numérique."]},
+ {id:'1.5',d:1,t:'Posture ouverte, critique et réflexive',L:["Connaître des sources d'information sur la recherche en numérique éducatif.","Adopter un regard critique sur l'utilisation du numérique en classe.","Faire évoluer sa pratique à la lumière des travaux de la recherche et de la communauté.","Appliquer des modèles théoriques d'intégration du numérique (SAMR, TPACK…)."]},
+ {id:'2.1',d:2,t:'Sélectionner des ressources',L:["Connaître les principaux services, bases et banques de ressources de son environnement.","Porter un regard critique sur les ressources sélectionnées.","Utiliser les ressources pour leur pertinence pédagogique.","Identifier les caractéristiques et conditions d'utilisation des ressources, dans le respect des droits et de l'exception pédagogique."]},
+ {id:'2.2',d:2,t:'Concevoir des ressources',L:["Utiliser des fonctions simples de mise en page pour un objectif de diffusion.","Adapter les caractéristiques des ressources pour favoriser leur accès.","Scénariser et optimiser des contenus en tenant compte de la charge cognitive, du format, des licences et des droits.","Adapter les contenus à leur support de publication et au public, en tenant compte de l'accessibilité (RGAA)."]},
+ {id:'2.3',d:2,t:'Gérer des ressources',L:["Connaître des outils de gestion et de diffusion de ressources.","Utiliser avec les élèves des outils de diffusion en respectant droit d'auteur et droit à l'image.","Structurer et partager ses ressources avec des licences ouvertes, en privilégiant les logiciels libres.","Identifier et maîtriser les accès aux ressources indexées sur une plateforme d'apprentissage personnalisé."]},
+ {id:'3.1',d:3,t:'Concevoir',L:["S'appuyer sur le numérique pour diversifier les situations d'apprentissage et d'évaluation.","Organiser la continuité pédagogique pour tous les élèves, même à distance.","Construire des scénarios pédagogiques adaptables et modulables (classe inversée…).","Impulser une dynamique collective de formation ou d'accompagnement à la conception de scénarios numériques dans son établissement."]},
+ {id:'3.2',d:3,t:'Mettre en œuvre',L:["Mener une séance avec des outils et services numériques fonctionnels.","Mener une séance avec des outils permettant l'individualisation ou la différenciation.","Mener une séance avec des outils visant l'autonomie des élèves.","Impulser une dynamique collective autour de la mise en œuvre de situations numériques dans son établissement."]},
+ {id:'3.3',d:3,t:'Évaluer au service des apprentissages',L:["Utiliser des services numériques de création d'exercices et d'évaluations.","Recueillir les traces d'activités pour différencier et adapter son enseignement.","Recueillir les traces d'activités permettant d'individualiser les parcours.","Impulser une dynamique collective autour de l'évaluation et de l'exploitation de ces données dans son établissement."]},
+ {id:'4.1',d:4,t:'Inclure et rendre accessible',L:["Sélectionner des supports numériques adaptés aux besoins éducatifs particuliers.","Créer ou adapter des supports numériques dans une logique d'inclusion.","Connaître et appliquer les normes d'accessibilité (RGAA).","Impulser une dynamique collective sur la prise en compte de la diversité des apprenants avec le numérique."]},
+ {id:'4.2',d:4,t:'Différencier',L:["Intégrer la différenciation dans une séance.","Proposer des parcours personnalisés selon les profils des apprenants.","Utiliser des outils de mesure des performances et des activités pour personnaliser les parcours.","Impulser une dynamique collective sur la différenciation avec le numérique dans son établissement."]},
+ {id:'4.3',d:4,t:'Engager les apprenants',L:["Mettre en place des situations stimulantes (interactions, projet) favorisant l'engagement.","Repérer les indices d'inattention ou de décrochage pour y remédier.","Impulser une attitude réflexive des apprenants à partir de leurs représentations et pratiques du numérique.","Impulser une dynamique collective sur l'engagement des apprenants avec le numérique dans son établissement."]},
+ {id:'5.1',d:5,t:'Développer les compétences numériques des apprenants',L:["Mettre en place un environnement de travail adapté aux objectifs.","Organiser les temps d'apprentissage dans et hors la classe pour renforcer les compétences numériques.","Adapter sa pratique au contexte et aux aléas en cours de séance.","Mettre en place un parcours progressif de formation au numérique."]},
+ {id:'5.2',d:5,t:'Évaluer et certifier',L:["Recueillir des traces observables des usages numériques au service des apprentissages.","Identifier, décrire et expliciter les compétences numériques du CRCN.","Choisir ou concevoir des outils d'évaluation et de certification adaptés.","Accompagner les apprenants dans un parcours individualisé de certification des compétences numériques."]}
+];
+const D={1:['Environnement professionnel','#1f5fd6'],2:['Ressources numériques','#ff9f1c'],3:['Enseignement‑apprentissage','#ff5a4e'],4:['Diversité et autonomie des apprenants','#2f9e5b'],5:['Compétences numériques des apprenants','#7a5cff']};
+const LV=['Initié','Confirmé','Avancé','Expert'];
+const W=[
+ {k:'soleil',n:'Grand soleil',s:'Je me sens prêt·e',sky:['#3d8bff','#bfe0ff'],sun:1,c1:0,c2:0},
+ {k:'eclaircie',n:'Éclaircies',s:'Ça se dégage',sky:['#4a92f5','#cfe6ff'],sun:1,c1:1,c2:0},
+ {k:'nuages',n:'Nuageux',s:"Il reste des zones d'ombre",sky:['#8fb0d9','#dbe7f5'],sun:0,c1:1,c2:1},
+ {k:'pluie',n:'Pluie',s:"J'ai du mal à avancer",sky:['#6f86a8','#c9d4e3'],sun:0,c1:1,c2:1,rain:1,dark:1},
+ {k:'orage',n:'Orage',s:'Je stresse un peu',sky:['#4b5874','#9fadc4'],sun:0,c1:1,c2:1,rain:1,bolt:1,dark:2},
+ {k:'brouillard',n:'Brouillard',s:'Je ne sais pas par où commencer',sky:['#b8c3d1','#e9edf2'],sun:0,c1:0,c2:0,fog:1},
+ {k:'arcenciel',n:'Arc‑en‑ciel',s:'Motivé·e après la pluie',sky:['#5b9cff','#d6ebff'],sun:1,c1:0,c2:1,rainbow:1}
+];
+const PROMPTS=["Dessinez votre météo du jour.","Dessinez votre classe avec le numérique, en trois traits.","Dessinez ce que le jury devrait voir de votre séance.","Dessinez votre chemin vers Expert : d'où partez‑vous, où allez‑vous ?","Dessinez un collègue que vous avez aidé avec le numérique."];
+const TH={
+ choix:'Choix et plus‑value du numérique',diff:'Diversité et différenciation',ecarts:'Écarts et ajustements',veille:'Ressources et veille',emi:'Éducation aux médias',droit:'Juridique, éthique, RGPD, IA',recherche:'Recherche et modèles',resp:'Numérique responsable',pairs:'Accompagner ses pairs',crcn:'Compétences des élèves et certification'};
+const Q=[
+ ['choix',"Qu'est‑ce que le numérique a apporté à cette séance que la même séance sans numérique n'aurait pas permis ?"],
+ ['choix',"Comment avez‑vous géré l'alternance entre les temps avec et sans numérique ? Pourquoi ce découpage ?"],
+ ['choix',"Si vous deviez refaire cette séance sans aucun outil numérique, que perdriez‑vous vraiment ?"],
+ ['choix',"Pourquoi cet outil plutôt qu'un autre ? Quelles alternatives avez‑vous écartées ?"],
+ ['diff',"Comment la séance a‑t‑elle pris en compte les élèves en difficulté ou à besoins particuliers ?"],
+ ['diff',"Quels temps et modalités de travail différenciés avez‑vous mis en place ? Qu'ont‑ils produit ?"],
+ ['diff',"Un élève n'a pas d'équipement ou d'accès à la maison : comment l'intégrez‑vous ?"],
+ ['diff',"Les ressources utilisées étaient‑elles accessibles à tous ? Comment l'avez‑vous vérifié ?"],
+ ['ecarts',"Qu'est‑ce qui ne s'est pas passé comme prévu, et comment avez‑vous réagi sur le moment ?"],
+ ['ecarts',"Quels ajustements apporteriez‑vous si vous refaisiez cette séance demain ?"],
+ ['ecarts',"Les objectifs fixés ont‑ils été atteints ? Qu'est‑ce qui, dans les traces, vous permet de l'affirmer ?"],
+ ['ecarts',"Quelle contrainte matérielle ou organisationnelle a le plus pesé, et comment l'avez‑vous contournée ?"],
+ ['veille',"Comment avez‑vous trouvé et sélectionné les ressources utilisées ? Comment avez‑vous évalué leur fiabilité ?"],
+ ['veille',"Comment organisez‑vous votre veille professionnelle ? Pouvez‑vous citer une source récente qui a changé votre pratique ?"],
+ ['veille',"Sous quelle licence sont les ressources utilisées ? Avez‑vous partagé les vôtres, et comment ?"],
+ ['emi',"En quoi cette séance participe‑t‑elle à l'éducation aux médias et à l'information ?"],
+ ['emi',"Comment développez‑vous l'esprit critique de vos élèves face aux contenus en ligne, y compris ceux produits par une IA ?"],
+ ['droit',"Quelles questions juridiques votre séance a‑t‑elle soulevées (données personnelles, droit à l'image, droit d'auteur) ?"],
+ ['droit',"L'outil utilisé est‑il conforme au RGPD ? Qui est responsable de traitement ? À qui demander ?"],
+ ['droit',"Si vous ou vos élèves utilisiez une IA générative, comment l'inscrivez‑vous dans le cadre d'usage de l'IA en éducation ?"],
+ ['droit',"Comment avez‑vous informé les familles des outils utilisés et des données collectées ?"],
+ ['recherche',"Sur quels travaux de recherche vous appuyez‑vous pour justifier vos choix ?"],
+ ['recherche',"Situez votre séance dans le modèle SAMR : à quel niveau se trouve‑t‑elle, et pourquoi ?"],
+ ['recherche',"Comment le modèle TPACK éclaire‑t‑il l'articulation entre contenu, pédagogie et outil dans votre séance ?"],
+ ['recherche',"Avez‑vous pris en compte la charge cognitive des élèves dans la conception de vos supports ?"],
+ ['resp',"Quelles pratiques de sobriété numérique avez‑vous mises en place ou pourriez‑vous mettre en place ?"],
+ ['resp',"Comment prenez‑vous en compte le temps d'écran et le bien‑être des élèves ?"],
+ ['resp',"Quel est l'impact environnemental des outils choisis ? Comment en parlez‑vous avec les élèves ?"],
+ ['pairs',"Comment avez‑vous partagé cette séance avec vos collègues ? Qu'en ont‑ils fait ?"],
+ ['pairs',"Racontez une situation où vous avez accompagné un collègue dans l'usage du numérique. Qu'avez‑vous appris ?"],
+ ['pairs',"Comment impulsez‑vous une dynamique collective autour du numérique dans votre école ou établissement ?"],
+ ['pairs',"Un collègue réticent vous demande pourquoi utiliser le numérique : que lui répondez‑vous ?"],
+ ['pairs',"Quelle action de formation pourriez‑vous proposer à partir de cette séance ?"],
+ ['crcn',"Quelles compétences du CRCN vos élèves ont‑ils travaillées pendant cette séance ? Comment le savez‑vous ?"],
+ ['crcn',"Comment cette séance s'inscrit‑elle dans un parcours progressif de formation au numérique sur l'année ?"],
+ ['crcn',"Comment accompagnez‑vous vos élèves vers la certification Pix ? Utilisez‑vous Pix Orga ?"],
+ ['crcn',"Comment les élèves s'approprient‑ils les outils : qu'ont‑ils fait seuls, qu'avez‑vous dû guider ?"]
+];
+const MAPT={'1.1':'pairs','1.2':'pairs','1.3':'veille','1.4':'droit','1.5':'recherche','2.1':'veille','2.2':'diff','2.3':'droit','3.1':'choix','3.2':'ecarts','3.3':'crcn','4.1':'diff','4.2':'diff','4.3':'emi','5.1':'crcn','5.2':'crcn'};
+const CK=[
+ "Une brève présentation de mon parcours (une demi‑page suffit, je n'y reviendrai pas à l'oral).",
+ "Une seule séance ou action de formation réellement vécue, qui développe les compétences numériques des apprenants.",
+ "Les objectifs et la démarche pédagogique sont explicites.",
+ "Le contexte de mise en œuvre est décrit : conditions matérielles et organisationnelles.",
+ "Les outils et ressources sont présentés avec la raison de leur choix.",
+ "Les dispositifs pour prendre en compte la diversité des publics sont décrits.",
+ "Les traces montrent ce que les apprenants ont réellement fait (liens, captures), et elles sont accessibles au jury.",
+ "Objectifs, situation décrite et traces sont cohérents entre eux.",
+ "J'ai identifié les compétences du CRCN‑Édu que j'estime avoir mobilisées.",
+ "La dimension collective est visible : partage, accompagnement ou formation de collègues.",
+ "Visages et noms d'élèves floutés, droits et autorisations vérifiés.",
+ "10 pages maximum, ou un format numérique ou vidéo synthétique.",
+ "Les liens fonctionnent depuis un autre ordinateur, sans compte personnel.",
+ "Déposé dans l'espace prévu avant la date limite de la convocation."
+];
+const PLAN=[["Parcours, en bref","½ p"],["Contexte et public","1 p"],["Objectifs et démarche","1 p"],["Déroulé de la séance et rôle du numérique","2 p"],["Diversité des publics et différenciation","1 p"],["Traces commentées","2 p"],["Analyse réflexive : écarts, ajustements, plus‑value","1½ p"],["Dynamique collective et suites","1 p"]];
+const TRAME=[["1. Mes choix","Ce que j'ai décidé et pourquoi : objectifs, organisation, outils."],["2. Avec et sans numérique","Comment j'ai alterné, et ce que le numérique a apporté."],["3. La diversité","Difficulté scolaire, besoins particuliers, temps différenciés."],["4. Prévu et réalisé","Résultats attendus, atteints ou non, écarts constatés, imprévus."],["5. Ajustements","Ce que j'ai changé, ce que je changerais."],["6. Compétences mobilisées","Les compétences du CRCN‑Édu que je juge avoir mobilisées."],["7. Et au‑delà de ma classe","Partage avec les collègues, dynamique collective."]];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='capexpert-v1';
+const blank=()=>({tl:{},rep:'',wx:'',mot:'',group:'',lv:{},sits:[{},{},{}],cur:0,chosen:-1,ck:{},themes:[],proj:false});
+let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+if(window.claude?.hot?.data?.S)S=Object.assign(blank(),window.claude.hot.data.S);
+window.claude?.hot?.snapshot?.(()=>({S}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const copy=async(txt,m)=>{try{await navigator.clipboard.writeText(txt);toast(m)}catch(e){toast('Copie refusée : sélectionnez le texte à la main')}};
+
+/* routing */
+const VIEWS=['meteo','niveaux','positionnement','preuves','dossier','oral','timeline','synthese'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'meteo';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='synthese')synth();L.route(v);if(v==='preuves'||v==='meteo')requestAnimationFrame(()=>{p1.fit();p2.fit()});window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* projection */
+const setProj=()=>{document.documentElement.classList.toggle('proj',!!S.proj);$('projBtn').setAttribute('aria-pressed',S.proj?'true':'false')};
+$('projBtn').addEventListener('click',()=>{S.proj=!S.proj;setProj();save();requestAnimationFrame(()=>{p1.fit();p2.fit()})});
+
+/* météo */
+$('wx').innerHTML=W.map(w=>`<button data-k="${w.k}" aria-pressed="false"><b>${w.n}</b><span>${w.s}</span></button>`).join('');
+function paintWx(){
+ const w=W.find(x=>x.k===S.wx)||W[1];
+ $('sk1').setAttribute('stop-color',w.sky[0]);$('sk2').setAttribute('stop-color',w.sky[1]);
+ const show=(id,on)=>$(id).setAttribute('opacity',on?1:0);
+ show('g-sun',w.sun);show('g-c1',w.c1);show('g-c2',w.c2);show('g-rain',w.rain);show('g-bolt',w.bolt);show('g-fog',w.fog);show('g-rainbow',w.rainbow);
+ const cf=w.dark===2?'#8a96ab':w.dark?'#c2ccda':'#fff',cs=w.dark===2?'#6d7890':w.dark?'#a6b2c4':'#d7e1ef';
+ document.querySelectorAll('#scene .cf').forEach(e=>e.setAttribute('fill',cf));document.querySelectorAll('#scene .cs').forEach(e=>e.setAttribute('fill',cs));
+ document.querySelectorAll('#wx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.wx?'true':'false'));
+ $('scene').setAttribute('aria-label','Paysage météo : '+w.n);
+ $('say').textContent=S.wx?(w.n+(S.mot?' · « '+S.mot+' »':'')):'Choisissez votre météo à gauche.';
+}
+$('wx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.wx=b.dataset.k;paintWx();save();L.pushMeteo()});
+$('mot').value=S.mot||'';$('mot').addEventListener('input',e=>{S.mot=e.target.value;paintWx();save();L.pushMeteo()});
+
+/* nuage du groupe */
+const CCOL=['#1f5fd6','#ff5a4e','#2f9e5b','#7a5cff','#e08a00','#1b1f2a'];
+function paintCloud(){
+ const words=(S.group||'').split(/[,;\n]+/).map(w=>w.trim().toLowerCase()).filter(Boolean);
+ const f={};words.forEach(w=>f[w]=(f[w]||0)+1);
+ const e=Object.entries(f);const mx=Math.max(1,...e.map(x=>x[1]));
+ $('cloud').innerHTML=e.length?e.sort(()=>0).map(([w,n],i)=>`<span style="font-size:${(1+1.6*(n-1)/Math.max(1,mx-1)*(mx>1?1:0)).toFixed(2)}rem;color:${CCOL[i%CCOL.length]}">${esc(w)}</span>`).join(''):'<span class="hint" style="font-family:inherit;font-weight:400">Les mots du groupe apparaîtront ici.</span>';
+}
+$('groupWords').value=S.group||'';
+$('groupWords').addEventListener('input',e=>{S.group=e.target.value;paintCloud();save()});
+$('cloudDemo').addEventListener('click',()=>{S.group='curieux, stressée, curieux, motivée, perdu, curieux, motivée, débordé, confiante, brouillard, motivée';$('groupWords').value=S.group;paintCloud();save()});
+$('cloudClear').addEventListener('click',()=>{S.group='';$('groupWords').value='';paintCloud();save()});
+let pi=0;const nextPrompt=()=>{$('dPrompt').textContent=PROMPTS[pi%PROMPTS.length]};
+
+/* dessin */
+function Pad(cv,tools,key,withPrompt){
+ const x=cv.getContext('2d');let strokes=[],cur=null,col='#1b1f2a',w=6,base=null;
+ const cols=[['#1b1f2a','Noir'],['#1f5fd6','Bleu'],['#ffc93c','Jaune'],['#ff5a4e','Corail'],['#2f9e5b','Vert'],['#7a5cff','Violet'],['#ffffff','Gomme']];
+ tools.innerHTML=cols.map(([c,n],i)=>`<button class="sw" data-c="${c}" aria-label="${n}" aria-pressed="${i?'false':'true'}" style="background:${c};${c==='#ffffff'?'box-shadow:0 0 0 2px #b9c2d3;background-image:repeating-linear-gradient(45deg,#fff 0 6px,#eef1f6 6px 12px)':''}"></button>`).join('')+
+  `<button data-w="3">Fin</button><button data-w="8" aria-pressed="true">Moyen</button><button data-w="18">Épais</button><button data-a="undo">Annuler</button><button data-a="clear">Effacer</button>`+(withPrompt?`<button data-a="prompt">Autre consigne</button>`:'');
+ tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){col=b.dataset.c;tools.querySelectorAll('[data-c]').forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false'))}
+  if(b.dataset.w){w=+b.dataset.w;tools.querySelectorAll('[data-w]').forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false'))}
+  if(b.dataset.a==='undo'){if(strokes.length)strokes.pop();else base=null;draw();store()}
+  if(b.dataset.a==='clear'){strokes=[];base=null;draw();store()}
+  if(b.dataset.a==='prompt'){pi++;nextPrompt()}
+ });
+ function draw(){const W=cv.width,H=cv.height;x.fillStyle='#fff';x.fillRect(0,0,W,H);if(base&&base.complete)x.drawImage(base,0,0,W,H);
+  x.lineCap='round';x.lineJoin='round';
+  for(const s of strokes){x.strokeStyle=s.c;x.lineWidth=s.w*W/900;x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a*W,b*H):x.moveTo(a*W,b*H));if(s.p.length===1)x.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);x.stroke()}}
+ function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
+ function store(){try{if(!strokes.length&&!base)localStorage.removeItem(key);else localStorage.setItem(key,cv.toDataURL('image/png'))}catch(e){}}
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);cur={c:col,w,p:[pt(e)]};strokes.push(cur);draw()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pt(e));draw()});
+ const end=()=>{if(cur){cur=null;store()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ const ro=new ResizeObserver(fit);ro.observe(cv);
+ try{const d=localStorage.getItem(key);if(d){base=new Image();base.onload=draw;base.src=d}}catch(e){}
+ return{fit,reset(){strokes=[];base=null;draw();store()}};
+}
+const p1=Pad($('pad1'),$('tools1'),'capexpert-dessin1',true);
+const p2=Pad($('pad2'),$('tools2'),'capexpert-dessin2',false);
+
+/* quiz */
+let qi=null,qs=[0,0],qDone=false,myVote=null,revealed=false;
+function showQ(k){qi={c:C[k>>1],e:!!(k&1)};qDone=false;myVote=null;revealed=false;$('qComp').textContent='Compétence '+qi.c.id+' · '+qi.c.t;$('qText').textContent='« '+qi.c.L[qi.e?3:2]+' »';$('qFb').className='fb'}
+const newQ=()=>showQ(Math.floor(Math.random()*32));
+function feedback(e){revealed=true;const fb=$('qFb');const ok=e===qi.e;
+ if(e!==null){qs[1]++;if(ok)qs[0]++;$('qScore').textContent=qs[0]+'/'+qs[1]}
+ fb.className='fb '+(e===null||ok?'ok':'ko');fb.textContent=(e===null?'':ok?'Bien vu ! ':'Pas tout à fait. ')+'C\'est le niveau '+(qi.e?'Expert':'Avancé')+'. '+(qi.e?'L\'autre niveau, Avancé, dit : « '+qi.c.L[2]+' »':'Le niveau Expert ajoute : « '+qi.c.L[3]+' »')}
+function ans(e){if(qDone)return;qDone=true;myVote=e;
+ if(L.on){L.vote(e);if(!revealed){const fb=$('qFb');fb.className='fb ok';fb.textContent='Vote enregistré : '+(e?'Expert':'Avancé')+'. La réponse arrive quand l\'animatrice la révèle.'}return}
+ feedback(e)}
+$('qA').addEventListener('click',()=>ans(false));$('qE').addEventListener('click',()=>ans(true));
+$('qN').addEventListener('click',()=>{if(L.on&&L.owner)L.nextQ();else newQ()});
+$('qRev').addEventListener('click',()=>L.reveal());
+
+/* positionnement */
+function buildComps(){let h='',last=0;
+ for(const c of C){if(c.d!==last){last=c.d;h+=`<h2 class="dom"><i style="background:${D[c.d][1]}"></i>${c.d}. ${D[c.d][0]}</h2>`}
+  const idx=duel?[2,3]:[0,1,2,3];
+  h+=`<div class="comp"><h3>${c.id} ${c.t}<small id="cs-${c.id.replace('.','-')}"></small></h3><div class="lv${duel?' duel':''}" role="group" aria-label="Niveau pour ${c.id}">${idx.map(i=>`<button data-c="${c.id}" data-l="${i+1}" class="${i===3?'ex':''}" aria-pressed="false"><b>${LV[i]}</b>${esc(c.L[i])}</button>`).join('')}</div>${duel?`<button class="below" data-c="${c.id}" data-l="2" aria-pressed="false">Pas encore Avancé</button>`:''}</div>`}
+ $('comps').innerHTML=h;$('mDuel').setAttribute('aria-pressed',duel);$('mFull').setAttribute('aria-pressed',!duel)}
+let duel=true;
+function paintPos(){
+ document.querySelectorAll('#comps button[data-l]').forEach(b=>b.setAttribute('aria-pressed',S.lv[b.dataset.c]==b.dataset.l?'true':'false'));
+ C.forEach(c=>{$('cs-'+c.id.replace('.','-')).textContent=S.lv[c.id]?'· '+LV[S.lv[c.id]-1]:'· à positionner'});
+ $('bars').innerHTML=C.map(c=>{const l=S.lv[c.id]||0;return`<div class="bar"><b>${c.id}</b><div class="track" title="${esc(c.t)}"><i style="width:${l*25}%;background:${D[c.d][1]}"></i></div><span class="hint">${l?LV[l-1]:'—'}</span></div>`}).join('');
+ const vals=Object.values(S.lv);$('nbEx').textContent=vals.filter(v=>v==4).length;$('nbDone').textContent=vals.length;
+ paintVerdict();
+ const wk=C.filter(c=>S.lv[c.id]&&S.lv[c.id]<3);
+ $('weak').style.display=wk.length?'block':'none';
+ $('weak').innerHTML=wk.length?'<b>À renforcer en priorité :</b> '+wk.map(c=>c.id+' '+esc(c.t)).join(', ')+'.':'';
+}
+function verdict(lv=S.lv){
+ const n=Object.keys(lv).length,ex=C.filter(c=>lv[c.id]==4).length,av=C.filter(c=>lv[c.id]==3).length,lo=C.filter(c=>lv[c.id]&&lv[c.id]<3).length;
+ const coll=C.filter(c=>['3.1','3.2','3.3','4.1','4.2','4.3'].includes(c.id)&&lv[c.id]==4).length;
+ if(n<16)return{k:'',t:'Verdict à venir',p:`Encore ${16-n} compétence${16-n>1?'s':''} à positionner. Pour l'instant : ${ex} à Expert, ${av} à Avancé, ${lo} en dessous.`};
+ if(ex>=11&&lo===0&&coll>=4)return{k:'ex',t:'Visez Expert',p:`${ex} compétences sur 16 à Expert, et vous impulsez déjà une dynamique collective. Choisissez une séance qui le montre, traces à l'appui.`};
+ if(ex+av>=13&&lo<=1){const gap=C.filter(c=>lv[c.id]==3).map(c=>c.id).slice(0,5).join(', ');return{k:'av',t:ex>=6?'Expert est à portée':'Visez un Avancé solide',p:(ex>=6?`Avancé est acquis (${ex+av} sur 16). `:`Avancé tient bien (${ex+av} sur 16). `)+(coll<4?"Ce qui vous sépare d'Expert : montrer comment vous entraînez vos collègues (compétences 3.1 à 4.3). ":'')+(gap?`À travailler en priorité : ${gap}.`:'')}}
+ return{k:'co',t:"Consolidez d'abord Avancé",p:`${lo} compétence${lo>1?'s':''} encore sous Avancé. Le jury pourrait vous certifier au niveau inférieur : commencez par celles‑ci, la carte de preuves vous y aidera.`};
+}
+function paintVerdict(){const v=verdict();const e=$('verdict');e.className='verdict '+v.k;e.innerHTML=`<h3>${v.t}</h3><p>${esc(v.p)}</p>`}
+$('mDuel').addEventListener('click',()=>{duel=true;buildComps();paintPos()});
+$('mFull').addEventListener('click',()=>{duel=false;buildComps();paintPos()});
+$('comps').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const c=b.dataset.c,l=+b.dataset.l;if(S.lv[c]===l)delete S.lv[c];else S.lv[c]=l;paintPos();save();L.pushPos()});
+
+/* preuves */
+const F=['titre','contexte','obj','outils','div','traces','ecarts','coll'];
+const sit=()=>S.sits[S.cur]||(S.sits[S.cur]={});
+function paintSitbar(){$('sitbar').innerHTML=[0,1,2].map(i=>{const t=S.sits[i]?.titre;return`<button data-i="${i}" aria-pressed="${i===S.cur}">${i===S.chosen?'★ ':''}Situation ${i+1}${t?' · '+esc(t.slice(0,28)):''}</button>`}).join('')}
+function loadSit(){const s=sit();F.forEach(f=>{document.querySelector(`[data-f="${f}"]`).value=s[f]||''});paintChips();paintSitbar();
+ $('chooseSit').textContent=S.chosen===S.cur?'★ Situation retenue pour le dossier':'Choisir cette situation pour mon dossier'}
+function paintChips(){const s=sit();s.comps=s.comps||[];$('cchips').innerHTML=C.map(c=>`<button data-c="${c.id}" aria-pressed="${s.comps.includes(c.id)}" title="${esc(c.t)}">${c.id} ${esc(c.t)}</button>`).join('');paintTiles()}
+function paintTiles(){
+ const all=new Set(S.sits.flatMap(s=>s.comps||[]));const ch=new Set(S.chosen>=0?(S.sits[S.chosen]?.comps||[]):[]);
+ let h='';for(let d=1;d<=5;d++){h+=`<p class="hint" style="margin:.8em 0 .3em"><b style="color:var(--ink)">${d}. ${D[d][0]}</b></p><div class="tiles">`+C.filter(c=>c.d===d).map(c=>`<div class="tile ${ch.has(c.id)?'sel':all.has(c.id)?'on':''}"><b>${c.id}</b>${esc(c.t)}</div>`).join('')+'</div>'}
+ $('tiles').innerHTML=h;
+ const miss=C.filter(c=>!all.has(c.id));const s=S.chosen>=0?S.sits[S.chosen]:null;let g='';
+ if(miss.length)g+=`<div class="note"><b>${miss.length} compétence${miss.length>1?'s':''} sans preuve.</b> Le jury peut vous interroger dessus, par exemple : « ${esc(Q.find(q=>q[0]===MAPT[miss[0].id])[1])} »</div>`;
+ if(s&&!(s.coll||'').trim())g+=`<div class="note red"><b>Dimension collective absente</b> dans la situation retenue. À Expert, le jury attend que vous impulsiez une dynamique dans votre établissement.</div>`;
+ if(s&&!(s.traces||'').trim())g+=`<div class="note red"><b>Pas encore de traces</b> pour la situation retenue. Ce sont elles qui prouvent ce que les élèves ont fait.</div>`;
+ if(S.chosen<0)g+=`<p class="hint" style="margin-top:1em">Aucune situation choisie pour le dossier pour l'instant.</p>`;
+ $('gaps').innerHTML=g;
+}
+$('sitbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;loadSit();save()});
+F.forEach(f=>document.querySelector(`[data-f="${f}"]`).addEventListener('input',e=>{sit()[f]=e.target.value;if(f==='titre')paintSitbar();if(f==='coll'||f==='traces')paintTiles();save()}));
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=sit();s.comps=s.comps||[];const i=s.comps.indexOf(b.dataset.c);i<0?s.comps.push(b.dataset.c):s.comps.splice(i,1);b.setAttribute('aria-pressed',i<0);paintTiles();save()});
+$('chooseSit').addEventListener('click',()=>{S.chosen=S.chosen===S.cur?-1:S.cur;loadSit();save()});
+let clr=0;$('clearSit').addEventListener('click',e=>{if(!clr){clr=1;e.target.textContent='Cliquez encore pour confirmer';setTimeout(()=>{clr=0;e.target.textContent='Vider cette situation'},2500);return}clr=0;e.target.textContent='Vider cette situation';S.sits[S.cur]={};if(S.chosen===S.cur)S.chosen=-1;loadSit();save()});
+
+/* dossier */
+$('check').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-i="${i}"><span>${c}</span></label>`).join('');
+$('plan').innerHTML=PLAN.map(p=>`<div><span>${p[0]}</span><span class="pg">${p[1]}</span></div>`).join('');
+const paintCk=()=>{CK.forEach((c,i)=>$('ck'+i).checked=!!S.ck[i]);$('ckScore').textContent=CK.filter((c,i)=>S.ck[i]).length+'/'+CK.length};
+$('check').addEventListener('change',e=>{S.ck[e.target.dataset.i]=e.target.checked;paintCk();save()});
+
+/* oral */
+$('trame').innerHTML=TRAME.map(t=>`<div style="display:block"><b>${t[0]}</b><br><span class="hint" style="color:var(--ink)">${t[1]}</span></div>`).join('');
+$('themes').innerHTML=Object.entries(TH).map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="false">${n}</button>`).join('');
+const paintThemes=()=>document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',S.themes.includes(b.dataset.t)));
+$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t,i=S.themes.indexOf(t);i<0?S.themes.push(t):S.themes.splice(i,1);paintThemes();save()});
+let weakOnly=false,lastQ=-1;
+$('weakOnly').addEventListener('click',e=>{weakOnly=!weakOnly;e.target.setAttribute('aria-pressed',weakOnly)});
+function weakThemes(){const all=new Set(S.sits.flatMap(s=>s.comps||[]));const t=new Set(C.filter(c=>!S.lv[c.id]||S.lv[c.id]<4||!all.has(c.id)).map(c=>MAPT[c.id]));t.add('pairs');return t}
+$('draw').addEventListener('click',()=>{
+ let pool=Q.map((q,i)=>i).filter(i=>!S.themes.length||S.themes.includes(Q[i][0]));
+ if(weakOnly){const wt=weakThemes();const p=pool.filter(i=>wt.has(Q[i][0]));if(p.length)pool=p}
+ if(pool.length>1)pool=pool.filter(i=>i!==lastQ);
+ const i=pool[Math.floor(Math.random()*pool.length)];lastQ=i;
+ if(L.on&&L.owner)L.set({oq:i});showOral(i);
+});
+function showOral(i){
+ $('qth').textContent=TH[Q[i][0]];$('qq').textContent=Q[i][1];
+ $('qtip').textContent='Répondez en 2 minutes : un fait de votre séance, une analyse, une ouverture.';
+ const q=$('qcard');q.classList.remove('flip');void q.offsetWidth;q.classList.add('flip');
+}
+let ph=0,left=900,run=null;const DUR=[900,1800];
+const fmt=s=>{const a=Math.abs(s);return(s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')};
+const paintT=()=>{$('tm').textContent=fmt(left);$('tp').style.width=Math.min(100,(1-left/DUR[ph])*100)+'%';$('clock').classList.toggle('late',left<0);$('ph0').setAttribute('aria-pressed',ph===0);$('ph1').setAttribute('aria-pressed',ph===1);$('tGo').textContent=run?'Pause':'Démarrer'};
+const stop=()=>{clearInterval(run);run=null};
+$('tGo').addEventListener('click',()=>{if(run)stop();else run=setInterval(()=>{left--;if(left===0&&ph===0){ph=1;left=DUR[1];toast('Place aux questions du jury')}paintT()},1000);paintT()});
+$('tRs').addEventListener('click',()=>{stop();left=DUR[ph];paintT()});
+$('ph0').addEventListener('click',()=>{stop();ph=0;left=DUR[0];paintT()});
+$('ph1').addEventListener('click',()=>{stop();ph=1;left=DUR[1];paintT()});
+
+/* synthèse */
+function synth(){
+ const w=W.find(x=>x.k===S.wx);const L=[];
+ L.push('MA PRÉPARATION AU VOLET 2 PIX+ ÉDU','');
+ L.push('Météo : '+(w?w.n+' ('+w.s+')':'non renseignée')+(S.mot?' · mot : '+S.mot:''),'');
+ L.push('AUTO-POSITIONNEMENT');
+ for(let d=1;d<=5;d++){L.push(d+'. '+D[d][0]);C.filter(c=>c.d===d).forEach(c=>L.push('   '+c.id+' '+c.t+' : '+(S.lv[c.id]?LV[S.lv[c.id]-1]:'non positionné')))}
+ const vd=verdict();L.push('','Niveau à viser : '+vd.t+'. '+vd.p);
+ const wk=C.filter(c=>S.lv[c.id]&&S.lv[c.id]<4);L.push('Compétences sous Expert : '+(wk.length?wk.map(c=>c.id).join(', '):'aucune'),'');
+ S.sits.forEach((s,i)=>{if(!F.some(f=>(s[f]||'').trim())&&!(s.comps||[]).length)return;
+  L.push('SITUATION '+(i+1)+(i===S.chosen?' (retenue pour le dossier)':'')+' : '+(s.titre||'sans titre'));
+  [['contexte','Contexte'],['obj','Objectifs et démarche'],['outils','Outils et ressources'],['div','Diversité des publics'],['traces','Traces'],['ecarts','Écarts et ajustements'],['coll','Dynamique collective']].forEach(([f,n])=>{if((s[f]||'').trim())L.push('- '+n+' : '+s[f].trim())});
+  if((s.comps||[]).length)L.push('- Compétences démontrées : '+s.comps.slice().sort().join(', '));L.push('')});
+ const all=new Set(S.sits.flatMap(s=>s.comps||[]));const miss=C.filter(c=>!all.has(c.id));
+ L.push('Compétences sans preuve : '+(miss.length?miss.map(c=>c.id).join(', '):'aucune'),'');
+ L.push('TIMELINE ('+TL.filter((x,i)=>S.tl[i]).length+'/'+TL.length+')');TL.forEach((x,i)=>L.push((S.tl[i]?'[x] ':'[ ] ')+x.m+' : '+x.t));L.push('Passage de l\'oral cette année : '+(REP[S.rep]||'non renseigné'),'');
+ L.push('CHECKLIST DU DOSSIER ('+CK.filter((c,i)=>S.ck[i]).length+'/'+CK.length+')');CK.forEach((c,i)=>L.push((S.ck[i]?'[x] ':'[ ] ')+c));
+ $('syn').textContent=L.join('\n');return L.join('\n');
+}
+$('cpSyn').addEventListener('click',()=>copy(synth(),'Synthèse copiée'));
+$('cpJson').addEventListener('click',()=>copy(JSON.stringify(S),'Sauvegarde copiée : collez‑la dans un fichier'));
+$('impBtn').addEventListener('click',()=>{const b=$('impBox');b.style.display=b.style.display==='none'?'block':'none'});
+$('impGo').addEventListener('click',()=>{try{const o=JSON.parse($('impTxt').value);if(typeof o!=='object'||!o)throw 0;S=Object.assign(blank(),o);save();refresh();synth();toast('Sauvegarde restaurée')}catch(e){toast('Ce texte n\'est pas une sauvegarde valide')}});
+$('wipe').addEventListener('click',()=>{$('wipeBox').style.display='block'});
+$('wipeNo').addEventListener('click',()=>{$('wipeBox').style.display='none'});
+$('wipeGo').addEventListener('click',()=>{S=blank();save();p1.reset();p2.reset();refresh();synth();$('wipeBox').style.display='none';toast('Tout est effacé')});
+
+function refresh(){paintTl();setProj();paintWx();$('mot').value=S.mot||'';$('groupWords').value=S.group||'';paintCloud();paintPos();loadSit();paintCk();paintThemes()}
+
+
+/* timeline */
+const TL=[
+ {m:'Janvier',mo:[0],t:'Faire le point et choisir son niveau',p:"Passez le duel Avancé ou Expert et lisez votre verdict. Décidez du niveau que vous préparez.",a:'positionnement',al:'Avancé ou Expert ?'},
+ {m:'Janvier',mo:[0],t:'Choisir LA séance',p:"Une séance ou une action de formation qui développe les compétences numériques des apprenants. Si elle n'a pas encore eu lieu, programmez‑la pour février.",a:'preuves',al:'Carte de preuves'},
+ {m:'Février',mo:[1],t:'Vivre la séance et récolter les traces',p:"Captures, productions, liens, photos de la classe. Floutez visages et noms, vérifiez les autorisations. Notez à chaud les écarts et les imprévus.",a:'preuves',al:'Compléter mes traces'},
+ {m:'Mars',mo:[2],t:'Rédiger le dossier',p:"10 pages maximum en suivant le plan proposé. Reliez objectifs, déroulé et traces, sans catalogue d'outils.",a:'dossier',al:'Mon dossier'},
+ {m:'Mars – avril',mo:[2,3],t:'Partager avec ses collègues',p:"Présentez votre séance en conseil pédagogique, animez un court temps d'échange, accompagnez un collègue. C'est la preuve attendue à Expert.",a:'preuves',al:'Dynamique collective'},
+ {m:'Avril',mo:[3],t:'Relecture croisée',p:"Échangez votre dossier avec un autre participant du groupe. Chacun relit avec la checklist et pose deux questions de jury.",a:'dossier',al:'Checklist'},
+ {m:'Mai',mo:[4],t:"S'entraîner à l'oral",p:"Deux répétitions chronométrées : 15 minutes d'analyse sans lire le dossier, puis des questions tirées au sort, en binôme.",a:'oral',al:"L'oral"},
+ {m:'Mai – juin',mo:[4,5],t:'Déposer et passer l\u2019oral',p:"Déposez le dossier avant la date limite de la convocation, testez les liens, connectez‑vous en avance le jour J.",a:'synthese',al:'Ma synthèse'}
+];
+const curMo=new Date().getMonth();
+$('tl').innerHTML=TL.map((x,i)=>`<li id="tli${i}" class="${x.mo.includes(curMo)?'now':''}"><input type="checkbox" id="tlc${i}" data-i="${i}" aria-label="Étape faite : ${esc(x.t)}"><div class="tc"><div class="m">${x.m}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><a href="#${x.a}">${esc(x.al)} →</a></div></li>`).join('');
+function paintTl(){const d=TL.filter((x,i)=>S.tl[i]).length;TL.forEach((x,i)=>{$('tlc'+i).checked=!!S.tl[i];$('tli'+i).classList.toggle('done',!!S.tl[i])});$('tlN').textContent=d+'/'+TL.length;$('tlBar').style.width=d/TL.length*100+'%';
+ document.querySelectorAll('#pollB button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.rep?'true':'false'))}
+$('tl').addEventListener('change',e=>{S.tl[e.target.dataset.i]=e.target.checked;paintTl();save()});
+const REP={oui:'Oui, je me lance',peutetre:'Peut‑être',non:'Pas cette année'};
+$('pollB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rep=S.rep===b.dataset.r?'':b.dataset.r;paintTl();save();L.pushRep();
+ if(S.rep==='non')toast('Pas de souci : tout ce que vous préparez servira l\u2019an prochain')});
+
+/* direct : l'animatrice pilote, les participants suivent */
+const ART_URL='https://claude.ai/artifact/LH2sCd9WgcTdjYYbcnqDbG';
+/* hébergée ailleurs (GitHub Pages…) : le QR code pointe vers l'adresse de la page elle-même */
+let topLevel=false;try{topLevel=window.top===window}catch(e){}
+const APP_URL=topLevel&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:ART_URL;
+let DEV;try{DEV=localStorage.getItem('capexpert-dev');if(!DEV){DEV=Math.random().toString(36).slice(2,12);localStorage.setItem('capexpert-dev',DEV)}}catch(e){DEV=Math.random().toString(36).slice(2,12)}
+const WXI=Object.fromEntries(W.map(w=>[w.k,w.n]));
+const L={on:false,owner:false,db:null,st:{},sondage:{},meteo:{},votes:{},pos:{},lastQr:null,lastOq:null,warned:false,
+ err(e){if(!this.warned){this.warned=true;toast(L.owner?"Envoi refusé : vérifiez le code animatrice (pour le ressaisir, ouvrez la page avec ?animatrice&nouveaucode)":"Envoi au groupe impossible : vérifiez votre accès ou votre connexion")}},
+ ready:false,pend:{},
+ set(patch){if(!this.on||!this.owner)return;if(!this.ready){Object.assign(this.pend,patch);return}this.st=Object.assign({},this.st,patch);this.db.doc('state/now').set(this.st).catch(e=>this.err(e))},
+ route(v){if(this.on&&this.owner&&this.st.v!==v)this.set({v})},
+ nextQ(){this.set({qk:Math.floor(Math.random()*32),qr:(this.st.qr||0)+1,rev:false})},
+ reveal(){this.set({rev:true})},
+ vote(e){if(!this.on)return;const r=this.st.qr||0;this.db.doc('votes/'+r+'_'+DEV).set({r,a:e?'E':'A'}).catch(x=>this.err(x))},
+ t1:0,t2:0,
+ pushMeteo(){if(!this.on)return;clearTimeout(this.t1);this.t1=setTimeout(()=>{if(!S.wx&&!S.mot)return;this.db.doc('meteo/'+DEV).set({wx:S.wx||'',mot:(S.mot||'').trim().slice(0,40)}).catch(e=>this.err(e))},700)},
+ t3:0,pushRep(){if(!this.on)return;clearTimeout(this.t3);this.t3=setTimeout(()=>{(S.rep?this.db.doc('sondage/'+DEV).set({r:S.rep}):this.db.doc('sondage/'+DEV).delete()).catch(e=>this.err(e))},400)},
+ pushPos(){if(!this.on)return;clearTimeout(this.t2);this.t2=setTimeout(()=>{this.db.doc('pos/'+DEV).set({lv:S.lv}).catch(e=>this.err(e))},700)}
+};
+function applyState(){const st=L.st;
+ if(!L.owner&&$('fol').checked&&st.v&&VIEWS.includes(st.v)&&location.hash.slice(1)!==st.v)location.hash=st.v;
+ if(Number.isInteger(st.qk)&&st.qr!==L.lastQr){L.lastQr=st.qr;showQ(st.qk)}
+ if(st.rev&&!revealed&&qi)feedback(L.owner?null:myVote);
+ if(Number.isInteger(st.oq)&&st.oq!==L.lastOq&&Q[st.oq]){L.lastOq=st.oq;showOral(st.oq)}
+ paintTally()}
+function paintGroupSky(){if(!L.on)return;
+ const ms=Object.values(L.meteo);const n={};ms.forEach(m=>{if(WXI[m.wx])n[m.wx]=(n[m.wx]||0)+1});
+ $('wxCount').innerHTML=W.filter(w=>n[w.k]).map(w=>`<span>${esc(w.n)} × ${n[w.k]}</span>`).join('');
+ const f={};ms.forEach(m=>{const k=String(m.mot||'').trim().toLowerCase();if(k)f[k]=(f[k]||0)+1});
+ const e=Object.entries(f).sort((a,b)=>b[1]-a[1]);const mx=e.length?e[0][1]:1;const o=[];e.forEach((x,i)=>i%2?o.push(x):o.unshift(x));
+ $('cloud').innerHTML=o.length?o.map(([w,c],i)=>`<span style="font-size:${(1.1+1.9*c/mx).toFixed(2)}rem;color:${CCOL[i%CCOL.length]}">${esc(w)}</span>`).join(''):'<span class="hint" style="font-family:inherit;font-weight:400">Les mots du groupe apparaîtront ici.</span>'}
+function paintTally(){if(!L.on){$('qLive').hidden=true;return}
+ const r=L.st.qr||0;const vs=Object.values(L.votes).filter(v=>v.r===r);const a=vs.filter(v=>v.a==='A').length,e=vs.length-a;
+ $('qLive').hidden=!(L.owner||L.st.rev);$('qOwn').hidden=!L.owner;
+ const row=(n,c,col)=>`<div class="bar"><b>${n}</b><div class="track"><i style="width:${vs.length?c/vs.length*100:0}%;background:${col}"></i></div><span>${c}</span></div>`;
+ $('tally').innerHTML=row('Avancé',a,'#bcd3ff')+row('Expert',e,'var(--sky)')+`<p class="hint" style="margin:0">${vs.length} vote${vs.length>1?'s':''} sur cette phrase</p>`}
+function paintPoll(){if(!(L.on&&L.owner)){$('pollRes').hidden=true;return}$('pollRes').hidden=false;
+ const vs=Object.values(L.sondage);const n=vs.length;
+ $('pollT').innerHTML=Object.entries(REP).map(([k,t])=>{const c=vs.filter(v=>v.r===k).length;return`<div class="bar" style="grid-template-columns:8.5em minmax(0,1fr) 2em"><b>${t}</b><div class="track"><i style="width:${n?c/n*100:0}%;background:${k==='oui'?'var(--grass)':k==='peutetre'?'var(--sun)':'var(--coral)'}"></i></div><span>${c}</span></div>`}).join('')+`<p class="hint" style="margin:0">${n} réponse${n>1?'s':''}</p>`}
+function paintGroupPos(){if(!(L.on&&L.owner)){$('grp').hidden=true;return}$('grp').hidden=false;
+ const ps=Object.values(L.pos).map(p=>p.lv||{}).filter(lv=>Object.keys(lv).length);
+ $('grpN').textContent=ps.length+(ps.length>1?' participants ont':' participant a')+' commencé à se positionner.';
+ const vc={};ps.forEach(lv=>{const t=verdict(lv).t;vc[t]=(vc[t]||0)+1});
+ $('grpVd').innerHTML=Object.entries(vc).map(([t,c])=>`<span>${esc(t)} : ${c}</span>`).join('');
+ $('grpBars').innerHTML=C.map(c=>{const v=ps.map(lv=>+lv[c.id]||0).filter(Boolean);const m=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;const ex=v.filter(x=>x===4).length;
+  return`<div class="bar"><b>${c.id}</b><div class="track" title="${esc(c.t)}"><i style="width:${m*25}%;background:${D[c.d][1]}"></i></div><span class="hint">${ex} Expert</span></div>`}).join('')}
+let gArm=0;$('grpReset').addEventListener('click',async e=>{if(!gArm){gArm=1;e.target.textContent='Cliquez encore pour confirmer';setTimeout(()=>{gArm=0;e.target.textContent='Effacer les réponses du groupe'},3000);return}
+ gArm=0;e.target.textContent='Effacer les réponses du groupe';
+ if(L.db.reset){L.db.reset();toast('Nouvelle session : réponses du groupe remises à zéro');return}
+ for(const [col,o] of [['sondage',L.sondage],['meteo',L.meteo],['votes',L.votes],['pos',L.pos]])for(const id of Object.keys(o)){try{await L.db.doc(col+'/'+id).delete()}catch(x){L.err(x);return}}
+ toast('Réponses du groupe effacées')});
+/* QR code */
+let qrDone=false;
+$('qrBtn').addEventListener('click',()=>{$('qrOv').hidden=false;$('qrUrl').textContent=APP_URL;
+ if(!qrDone){qrDone=true;try{new QRCode($('qrBox'),{text:APP_URL,width:640,height:640,colorDark:'#1b1f2a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qrBox').textContent='QR code indisponible : partagez le lien ci‑dessous.'}}
+ $('qrClose').focus()});
+$('qrClose').addEventListener('click',()=>{$('qrOv').hidden=true});
+$('qrOv').addEventListener('click',e=>{if(e.target===$('qrOv'))$('qrOv').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('qrOv').hidden=true});
+$('qrCopy').addEventListener('click',()=>copy(APP_URL,'Lien copié'));
+$('fol').addEventListener('change',()=>{if($('fol').checked)applyState()});
+/* ---- Firebase (version hébergée, GitHub Pages…) ----
+   Collez ici la configuration de votre application web Firebase (Console Firebase > Paramètres du projet > Vos applications) ; elle doit contenir databaseURL (Realtime Database).
+   Laissez null pour une application 100 % personnelle, sans direct. */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyC0F4oKM5CJfS0EADr0v_ZckBWIIHaN0Ts",
+  authDomain:"operation-ia-d0dc3.firebaseapp.com",
+  databaseURL:"https://operation-ia-d0dc3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"operation-ia-d0dc3",
+  storageBucket:"operation-ia-d0dc3.firebasestorage.app",
+  messagingSenderId:"35373951609",
+  appId:"1:35373951609:web:7dc1d98be605f6028742a8"
+};
+const FIREBASE_SESSION='webinaire'; /* changez ce nom pour repartir d'une session vide */
+try{if(new URLSearchParams(location.search).has('nouveaucode'))localStorage.removeItem('capexpert-code')}catch(e){}
+const loadJs=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+async function firebaseDb(){
+ if(!FIREBASE_CONFIG||!topLevel)return null;
+ const V='https://www.gstatic.com/firebasejs/10.12.2/';
+ await loadJs(V+'firebase-app-compat.js');await loadJs(V+'firebase-database-compat.js');
+ firebase.initializeApp(FIREBASE_CONFIG);
+ /* Pilotage par code (comme vos autres applis) : l'adresse ?animatrice demande le code une fois, gardé sur cet appareil.
+    Le code n'est jamais dans ce fichier : il est vérifié par les règles de la base. */
+ let code='';try{code=localStorage.getItem('capexpert-code')||''}catch(e){}
+ const anim=new URLSearchParams(location.search).has('animatrice');
+ if(anim&&!code){const b=$('animBtn');b.hidden=false;b.onclick=()=>{$('codeOv').hidden=false;$('codeIn').focus()};
+  $('codeGo').onclick=()=>{const v=$('codeIn').value.trim();if(!v)return;try{localStorage.setItem('capexpert-code',v)}catch(e){}location.reload()};
+  $('codeNo').onclick=()=>{$('codeOv').hidden=true}}
+ /* Realtime Database : capexpert/state (k secret + pub lisible) et capexpert/g/<génération>/<meteo|votes|pos|sondage>/<id> */
+ const root=firebase.database().ref('capexpert');
+ const mapK=(o,a,b)=>Object.fromEntries(Object.entries(o||{}).map(([k,x])=>[k.split(a).join(b),x]));
+ const enc=v=>v&&v.lv?{lv:mapK(v.lv,'.','_')}:v; /* les clés ne peuvent pas contenir de point */
+ const dec=v=>v&&v.lv?{...v,lv:mapK(v.lv,'_','.')}:v;
+ const wd=x=>({id:x.key,exists:x.exists(),data:()=>dec(x.val())});
+ let gen=0;const subs=[];
+ const gref=c=>root.child('g/'+FIREBASE_SESSION+gen+'/'+c);
+ const attach=sb=>{sb.r=gref(sb.c);sb.h=sb.r.on('value',x=>{const docs=[];x.forEach(ch=>{docs.push(wd(ch))});sb.f({metadata:{fromCache:false},docs})},sb.e)};
+ root.child('state/pub/gen').on('value',x=>{const g=+x.val()||0;if(g===gen)return;gen=g;subs.forEach(sb=>{sb.r.off('value',sb.h);attach(sb)})});
+ const db={
+  doc:p=>{
+   if(p==='state/now')return{
+    set:v=>root.child('state').set({k:code+'|'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pub:v}),
+    delete:()=>Promise.resolve(),
+    onSnapshot:(f,e)=>root.child('state/pub').on('value',x=>f(wd(x)),e)};
+   const [c,id]=p.split('/');
+   return{set:v=>v&&v.lv&&!Object.keys(v.lv).length?Promise.resolve():gref(c).child(id).set(enc(v)),delete:()=>gref(c).child(id).remove(),onSnapshot:(f,e)=>gref(c).child(id).on('value',x=>f(wd(x)),e)}},
+  collection:c=>({onSnapshot:(f,e)=>{const sb={c,f,e};subs.push(sb);attach(sb)}}),
+  reset:()=>L.set({gen:gen+1})
+ };
+ return{db,owner:anim&&!!code};
+}
+function liveUi(){const off=!!L.st.off;
+ $('dot').classList.toggle('on',L.on);
+ $('liveTxt').textContent=L.owner?(off?'Direct en pause · vous pilotez':'En direct · vous pilotez'):(L.on?'En direct':'Mode personnel');
+ $('folL').hidden=L.owner||!L.on;$('manualCloud').hidden=L.on;$('liveCloudTxt').hidden=!L.on;
+ $('endBtn').hidden=!L.owner;$('endBtn').textContent=off?'Reprendre le direct':'Terminer le direct'}
+$('endBtn').addEventListener('click',()=>L.set({off:!L.st.off}));
+async function startLive(db,owner){
+ L.db=db;L.owner=owner;L.on=true;L.linked=true;liveUi();
+ const tm=setTimeout(()=>{$('liveTxt').textContent='Connexion lente…'},10000);
+ const coll=(name,key,after)=>db.collection(name).onSnapshot(q=>{clearTimeout(tm);const o={};q.docs.forEach(d=>o[d.id]=d.data());L[key]=o;after()},()=>{$('dot').classList.remove('on');$('liveTxt').textContent='Connexion interrompue'});
+ coll('meteo','meteo',paintGroupSky);coll('sondage','sondage',paintPoll);coll('votes','votes',paintTally);coll('pos','pos',paintGroupPos);
+ db.doc('state/now').onSnapshot(d=>{L.st=d.exists?{...d.data()}:{};
+  const was=L.on;L.on=L.owner||!L.st.off;liveUi();
+  if(!L.ready){L.ready=true;if(L.owner){const p=Object.assign({v:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'meteo'},L.pend);L.pend={};L.set(p)}}
+  if(L.on&&!was){L.pushMeteo();if(Object.keys(S.lv).length)L.pushPos();if(S.rep)L.pushRep()}
+  if(!L.on){paintCloud();paintTally();paintGroupPos();paintPoll()}
+  if(L.on)applyState()},()=>{});
+ paintGroupSky();paintTally();paintGroupPos();paintPoll();
+ L.pushMeteo();if(Object.keys(S.lv).length)L.pushPos();if(S.rep)L.pushRep();
+}
+(async()=>{
+ let db=null,user=null;
+ try{[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')])}catch(e){db=null}
+ if(db)return startLive(db,(await user?.isOwner?.())??false);
+ try{const f=await firebaseDb();if(f)startLive(f.db,f.owner)}catch(e){$('liveTxt').textContent='Mode personnel (direct indisponible)'}
+})();
+
+buildComps();nextPrompt();newQ();refresh();paintT();route();
+}
+</script>
+</body>
+</html>
