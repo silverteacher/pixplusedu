@@ -240,6 +240,16 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
 .bigimg{max-width:min(92vw,900px)}.bigimg img{width:100%;border-radius:12px;display:block}
 body.follow #tools1 [data-a=prompt]{display:none}
 .tiles2 p,.gal p{grid-column:1/-1}
+
+/* téléphone : rien ne doit dépasser */
+html{-webkit-text-size-adjust:100%}
+h1,h2,h3,p,label,li,b,.dom{overflow-wrap:break-word}
+.dom,h1,h2{overflow-wrap:anywhere}
+img,canvas,svg,video{max-width:100%}
+input,textarea,select{max-width:100%;box-sizing:border-box}
+.grid2>*,.side>*,.row>*{min-width:0}
+main,footer{overflow-x:clip}
+@media(max-width:600px){h1{font-size:1.9rem}h2{font-size:1.35rem}.wrap{padding-left:16px;padding-right:16px}.row{flex-wrap:wrap}.pilot{left:8px;right:8px;transform:none;width:auto}.pilot button{padding:.5em .7em}}
 </style>
 </head>
 <body>
