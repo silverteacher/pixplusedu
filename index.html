@@ -198,7 +198,7 @@ body.haspilot{padding-bottom:90px}
 .wx button .wxi{width:72px;height:72px}
 .wx button b{font-size:1rem;white-space:nowrap}
 #v-meteo.ownsky #wxPick{display:none}
-#v-meteo.ownsky .grid2{grid-template-columns:1fr}
+#v-meteo.ownsky .band:first-child .grid2{grid-template-columns:1fr}
 #v-meteo.ownsky .gsky h2{font-size:2rem}
 .gsky h2 small{font-size:.6em;color:var(--mut,#555);font-weight:400}
 .tiles2{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
@@ -232,6 +232,14 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
 .trow .tile{min-height:0;padding:6px 10px;border-radius:10px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:#eef1f6;vertical-align:-1px;border:1px solid #d5dbe6}
 .lg.on{background:var(--grass);border:0}.lg.sel{background:var(--sky);border:0}
+
+.dsend{width:100%;margin-top:10px;font-size:1.1rem;padding:.9em}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.gal button{padding:0;border-radius:14px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 2px 0 #c9d6ea}
+.gal img{display:block;width:100%;height:auto}
+.bigimg{max-width:min(92vw,900px)}.bigimg img{width:100%;border-radius:12px;display:block}
+body.follow #tools1 [data-a=prompt]{display:none}
+.tiles2 p,.gal p{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -340,8 +348,10 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
       <p class="prompt" id="dPrompt"></p>
       <div class="tools" id="tools1"></div>
       <canvas class="padc" id="pad1" aria-label="Zone de dessin"></canvas>
-      <p class="hint" style="margin-top:8px">Le dessin reste sur votre appareil. Montrez‑le en partageant votre écran ou à la caméra.</p>
+      <p class="hint" style="margin-top:8px" id="dHint">Le dessin reste sur votre appareil. Montrez‑le en partageant votre écran ou à la caméra.</p>
+      <button class="pri dsend" id="dSend" hidden>Envoyer mon dessin au groupe</button>
     </div>
+    <div id="dGalBox" class="gsky" hidden><h2>Les dessins du groupe <small id="dN"></small></h2><p class="hint" style="margin-top:0">Touchez un dessin pour l'agrandir.</p><div class="gal" id="dGal"></div></div>
     <div id="lowSky">
       <h2>Le ciel du groupe</h2>
       <div id="manualCloud">
@@ -558,7 +568,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
 </main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Vos données.</b> En direct, votre météo, vos votes au jeu, votre positionnement et votre réponse au sondage sont partagés avec le groupe sans votre nom. Votre carte de preuves, votre dossier, vos dessins et votre synthèse restent sur votre appareil.</p>
+  <p><b>Vos données.</b> En direct, votre météo, vos votes au jeu, votre positionnement et votre réponse au sondage sont partagés avec le groupe sans votre nom. Un dessin n'est partagé que si vous cliquez sur « Envoyer mon dessin ». Votre carte de preuves, votre dossier et votre synthèse restent sur votre appareil.</p>
   <p><b>Sources.</b> Cadre CRCN‑Édu et descriptif des niveaux : annexes 1 et 2 publiées au Journal officiel. Format de l'épreuve : fiche Pix+ Édu. Grille de descripteurs, conseils et thèmes de questions : document de cadrage du jury national (DNE/DGESCO, 26/08/2022, phase pilote). Ce dernier peut avoir évolué : le texte du JO et la fiche Pix font foi. Accompagnement : votre DANE ou DRANE.</p>
 </div></footer>
 <div class="pilot" id="pilot" hidden>
@@ -575,6 +585,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
   <input type="text" id="codeIn" autocomplete="off" spellcheck="false">
   <div class="row" style="justify-content:center;margin-top:12px"><button id="codeNo">Annuler</button><button class="pri" id="codeGo">Valider</button></div>
 </div></div>
+<div class="ov" id="imgOv" hidden><div class="ovb bigimg"><img id="imgBig" alt="Dessin d'un participant"><div class="row" style="justify-content:center;margin-top:10px"><button id="imgClose">Fermer</button></div></div></div>
 <div class="ov" id="qrOv" hidden><div class="ovb" role="dialog" aria-modal="true" aria-labelledby="qrT">
   <h2 id="qrT">Flashez pour rejoindre</h2>
   <div id="qrBox" class="qrbox"></div>
@@ -758,7 +769,7 @@ function Pad(cv,tools,key,withPrompt){
   if(b.dataset.w){w=+b.dataset.w;tools.querySelectorAll('[data-w]').forEach(z=>z.setAttribute('aria-pressed',z===b?'true':'false'))}
   if(b.dataset.a==='undo'){if(strokes.length)strokes.pop();else base=null;draw();store()}
   if(b.dataset.a==='clear'){strokes=[];base=null;draw();store()}
-  if(b.dataset.a==='prompt'){pi++;nextPrompt()}
+  if(b.dataset.a==='prompt'){pi++;nextPrompt();if(L.on&&L.owner)L.set({dp:pi})}
  });
  function draw(){const W=cv.width,H=cv.height;x.fillStyle='#fff';x.fillRect(0,0,W,H);if(base&&base.complete)x.drawImage(base,0,0,W,H);
   x.lineCap='round';x.lineJoin='round';
@@ -938,7 +949,7 @@ let topLevel=false;try{topLevel=window.top===window}catch(e){}
 const APP_URL=topLevel&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:ART_URL;
 let DEV;try{DEV=localStorage.getItem('capexpert-dev');if(!DEV){DEV=Math.random().toString(36).slice(2,12);localStorage.setItem('capexpert-dev',DEV)}}catch(e){DEV=Math.random().toString(36).slice(2,12)}
 const WXI=Object.fromEntries(W.map(w=>[w.k,w.n]));
-const L={on:false,owner:false,db:null,st:{},sondage:{},meteo:{},votes:{},pos:{},lastQr:null,lastOq:null,warned:false,
+const L={on:false,owner:false,db:null,st:{},dessins:{},sondage:{},meteo:{},votes:{},pos:{},lastQr:null,lastOq:null,warned:false,
  err(e){if(!this.warned){this.warned=true;toast(L.owner?"Envoi refusé : vérifiez le code animatrice (pour le ressaisir, ouvrez la page avec ?animatrice&nouveaucode)":"Envoi au groupe impossible : vérifiez votre accès ou votre connexion")}},
  ready:false,pend:{},
  set(patch){if(!this.on||!this.owner)return;if(!this.ready){Object.assign(this.pend,patch);return}this.st=Object.assign({},this.st,patch);this.db.doc('state/now').set(this.st).catch(e=>this.err(e))},
@@ -948,6 +959,7 @@ const L={on:false,owner:false,db:null,st:{},sondage:{},meteo:{},votes:{},pos:{},
  vote(e){if(!this.on)return;const r=this.st.qr||0;this.db.doc('votes/'+r+'_'+DEV).set({r,a:e?'E':'A'}).catch(x=>this.err(x))},
  t1:0,t2:0,
  pushMeteo(){if(!this.on)return;clearTimeout(this.t1);this.t1=setTimeout(()=>{if(!S.wx&&!S.mot)return;this.db.doc('meteo/'+DEV).set({wx:S.wx||'',mot:(S.mot||'').trim().slice(0,40)}).catch(e=>this.err(e))},700)},
+ pushDraw(img){if(!this.on)return Promise.resolve();return this.db.doc('dessins/'+DEV).set({img,t:Date.now()})},
  t3:0,pushRep(){if(!this.on)return;clearTimeout(this.t3);this.t3=setTimeout(()=>{(S.rep?this.db.doc('sondage/'+DEV).set({r:S.rep}):this.db.doc('sondage/'+DEV).delete()).catch(e=>this.err(e))},400)},
  pushPos(){if(!this.on)return;clearTimeout(this.t2);this.t2=setTimeout(()=>{this.db.doc('pos/'+DEV).set({lv:S.lv}).catch(e=>this.err(e))},700)}
 };
@@ -955,8 +967,20 @@ function applyState(){const st=L.st;
  if(!L.owner&&st.v&&VIEWS.includes(st.v)&&location.hash.slice(1)!==st.v)location.hash=st.v;
  if(Number.isInteger(st.qk)&&st.qr!==L.lastQr){L.lastQr=st.qr;showQ(st.qk)}
  if(st.rev&&!revealed&&qi)feedback(L.owner?null:myVote);
+ if(Number.isInteger(st.dp)&&st.dp!==pi){pi=st.dp;nextPrompt()}
  if(Number.isInteger(st.oq)&&st.oq!==L.lastOq&&Q[st.oq]){L.lastOq=st.oq;showOral(st.oq)}
  paintTally()}
+
+/* dessins partagés en direct */
+function thumb(cv){const W=360,H=Math.round(W*cv.height/Math.max(1,cv.width));const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0,W,H);
+ let q=.6,d=c.toDataURL('image/jpeg',q);while(d.length>58000&&q>.2){q-=.15;d=c.toDataURL('image/jpeg',q)}return d.length>58000?null:d}
+$('dSend').addEventListener('click',async()=>{const d=thumb($('pad1'));if(!d){toast('Dessin trop lourd, simplifiez‑le un peu');return}
+ try{await L.pushDraw(d);$('dSend').textContent='Dessin envoyé ✓ (renvoyer pour le mettre à jour)';toast('Dessin envoyé à l\u2019animatrice')}catch(e){L.err(e)}});
+function paintGal(){const ds=Object.values(L.dessins).filter(d=>typeof d.img==='string'&&d.img.length<60000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.img)).sort((a,b)=>(a.t||0)-(b.t||0));
+ $('dN').textContent=ds.length?'· '+ds.length:'';
+ $('dGal').innerHTML=ds.length?ds.map((d,i)=>`<button data-i="${i}"><img alt="Dessin ${i+1}" src="${d.img}"></button>`).join(''):'<p class="hint">Les dessins arrivent ici quand les participants cliquent sur « Envoyer ».</p>';
+ $('dGal').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('imgBig').src=ds[+b.dataset.i].img;$('imgOv').hidden=false}}
+$('imgClose').addEventListener('click',()=>{$('imgOv').hidden=true});$('imgOv').addEventListener('click',e=>{if(e.target.id==='imgOv')$('imgOv').hidden=true});
 function paintGroupSky(){if(!L.on)return;
  const ms=Object.values(L.meteo);const n={};ms.forEach(m=>{if(WXI[m.wx])n[m.wx]=(n[m.wx]||0)+1});
  const chips=W.filter(w=>n[w.k]).map(w=>`<span>${wxIcon(w.k,'')} ${esc(w.n)} × ${n[w.k]}</span>`).join('');
@@ -992,7 +1016,7 @@ async function resetGroup(){
  qs=[0,0];$('qScore').textContent='0/0';
  if(!(L.linked&&L.owner)){S.group='';S.gwx=[];paintManSky();$('groupWords').value='';paintCloud();save();toast('Ciel du groupe et score du jeu remis à zéro');return}
  if(L.db.reset){L.db.reset();toast('Nouvelle session : réponses du groupe remises à zéro');return}
- for(const [col,o] of [['sondage',L.sondage],['meteo',L.meteo],['votes',L.votes],['pos',L.pos]])for(const id of Object.keys(o)){try{await L.db.doc(col+'/'+id).delete()}catch(x){L.err(x);return}}
+ for(const [col,o] of [['sondage',L.sondage],['meteo',L.meteo],['votes',L.votes],['pos',L.pos],['dessins',L.dessins]])for(const id of Object.keys(o)){try{await L.db.doc(col+'/'+id).delete()}catch(x){L.err(x);return}}
  toast('Réponses du groupe effacées')}
 const armBtn=(btn,label,fn)=>{let arm=0;btn.addEventListener('click',()=>{if(!arm){arm=1;btn.textContent='Confirmer ?';setTimeout(()=>{arm=0;btn.textContent=label},3000);return}arm=0;btn.textContent=label;fn()})};
 armBtn($('grpReset'),'Effacer les réponses du groupe',resetGroup);
@@ -1076,13 +1100,13 @@ function liveUi(){const off=!!L.st.off;
  $('folL').hidden=L.owner||!L.on;$('manualCloud').hidden=L.on;$('liveCloudTxt').hidden=!L.on;
  $('endBtn').hidden=!L.owner;$('endBtn').textContent=off?'Reprendre le direct':'Terminer le direct';
  document.body.classList.toggle('follow',follows());paintStep();
- const ownLive=L.owner&&L.linked;$('grpSky').hidden=!ownLive;$('v-meteo').classList.toggle('ownsky',!!ownLive);$('sceneBox').hidden=ownLive;$('lowSky').hidden=L.on;paintPilot()}
+ const ownLive=L.owner&&L.linked;$('grpSky').hidden=!ownLive;$('v-meteo').classList.toggle('ownsky',!!ownLive);$('sceneBox').hidden=ownLive;$('lowSky').hidden=L.on;$('dGalBox').hidden=!ownLive;$('dSend').hidden=!follows();$('dHint').textContent=follows()?'Dessinez, puis envoyez : votre dessin apparaît sur l\'écran de l\'animatrice, sans votre nom.':'Le dessin reste sur votre appareil. Montrez‑le en partageant votre écran ou à la caméra.';paintPilot()}
 $('endBtn').addEventListener('click',()=>L.set({off:!L.st.off}));
 async function startLive(db,owner){
  L.db=db;L.owner=owner;L.on=true;L.linked=true;liveUi();
  const tm=setTimeout(()=>{$('liveTxt').textContent='Connexion lente…'},10000);
  const coll=(name,key,after)=>db.collection(name).onSnapshot(q=>{clearTimeout(tm);const o={};q.docs.forEach(d=>o[d.id]=d.data());L[key]=o;after()},()=>{$('dot').classList.remove('on');$('liveTxt').textContent='Connexion interrompue'});
- coll('meteo','meteo',paintGroupSky);coll('sondage','sondage',paintPoll);coll('votes','votes',paintTally);coll('pos','pos',paintGroupPos);
+ coll('meteo','meteo',paintGroupSky);coll('dessins','dessins',paintGal);coll('sondage','sondage',paintPoll);coll('votes','votes',paintTally);coll('pos','pos',paintGroupPos);
  db.doc('state/now').onSnapshot(d=>{L.st=d.exists?{...d.data()}:{};
   const was=L.on;L.on=L.owner||!L.st.off;liveUi();
   if(!L.ready){L.ready=true;if(L.owner){const p=Object.assign({v:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'meteo'},L.pend);L.pend={};L.set(p)}}
@@ -1105,4 +1129,3 @@ buildComps();nextPrompt();newQ();refresh();paintT();route();paintPilot();
 </script>
 </body>
 </html>
-
