@@ -170,7 +170,9 @@ footer{background:var(--skyl);font-size:.92rem;color:var(--soft)}
 .lvi{display:block;width:56px;height:56px;margin-bottom:auto}.lvi svg{width:100%;height:100%}
 .step{gap:8px}
 .jeu{background:var(--skyl);min-height:70vh}
-.wxi{width:44px;height:44px;flex:none}
+.wxi{width:56px;height:56px;flex:none}
+.wxadd{display:flex;flex-wrap:wrap;gap:8px}.wxadd button{padding:6px;min-width:64px;min-height:64px}.wxadd svg{width:48px;height:48px;display:block}
+.tiles2 button.tdel{all:unset}
 .wx button{flex-direction:row;align-items:center;gap:10px}
 .wx button span{display:block;font-size:.9rem}
 .gsky{background:linear-gradient(#d8e9ff,#fff);border-radius:24px;padding:18px}
@@ -189,6 +191,37 @@ body.haspilot{padding-bottom:90px}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:no-preference){.rays{transform-origin:300px 80px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.drop{animation:fall 1s linear infinite}@keyframes fall{from{transform:translateY(-14px)}to{transform:translateY(14px)}}}
+
+/* météo : choix simplifiés + ciel animatrice */
+.wx{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.wx button{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:.8em .4em}
+.wx button .wxi{width:72px;height:72px}
+.wx button b{font-size:1rem;white-space:nowrap}
+#v-meteo.ownsky #wxPick{display:none}
+#v-meteo.ownsky .grid2{grid-template-columns:1fr}
+#v-meteo.ownsky .gsky h2{font-size:2rem}
+.gsky h2 small{font-size:.6em;color:var(--mut,#555);font-weight:400}
+.tiles2{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.tiles2 div{padding:12px 8px;font-weight:400}
+.tiles2 svg{width:96px;height:96px}
+.tiles2 div span{display:block;font-size:.95rem;line-height:1.2;color:#333}
+#v-meteo.ownsky .tiles2 svg{width:120px;height:120px}
+#v-meteo.ownsky .tiles2 div span{font-size:1.1rem}
+@media(max-width:600px){.wx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wx button .wxi{width:64px;height:64px}.tiles2{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.tiles2 svg{width:72px;height:72px}}
+
+/* participant en direct : pas de navigation, il suit l'animatrice */
+.pstep{font-family:Lexend,sans-serif;font-weight:700;background:var(--skyl);color:var(--ink);padding:.35em .8em;border-radius:999px;font-size:.95rem}
+body.follow #nav,body.follow #folL,body.follow #qrBtn,body.follow #projBtn,body.follow #animBtn{display:none!important}
+body.follow .strip a,body.follow #tl a,body.follow .view a[href^="#"]{display:none}
+.qwait{font-family:Lexend,sans-serif;font-size:1.3rem;font-weight:700;padding:1em;background:#fff;border-radius:16px;text-align:center}
+#v-jeu.qpar #qN,#v-jeu.qown #qA,#v-jeu.qown #qE{display:none}
+#v-jeu.qpar .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#v-jeu.qpar .qbtns button{font-size:1.4rem;padding:1em .5em;border-radius:18px}
+#v-jeu .qbtns button.picked{box-shadow:0 0 0 4px var(--sun,#ffc93c);}
+#v-jeu .qbtns button:disabled:not(.picked){opacity:.45}
+#v-jeu.qown .row:has(#qScore){display:none}
+@media(max-width:600px){#v-jeu.qpar #qIntro+.row+.hint{display:none}#v-jeu.qpar h1{font-size:1.6rem}}
+#v-jeu.qown #qN{font-size:1.1rem;background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -196,6 +229,7 @@ body.haspilot{padding-bottom:90px}
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5fd6"/><circle cx="26" cy="14" r="7" fill="#ffc93c"/><path d="M8 27a6 6 0 0 1 6-6 7 7 0 0 1 13 2 4.5 4.5 0 0 1 0 9H13a5 5 0 0 1-5-5z" fill="#fff"/></svg>Cap Expert · Pix+ Édu</div>
     <span class="live" id="live"><i class="dot" id="dot"></i><span id="liveTxt">Mode personnel</span></span>
+    <span class="pstep" id="pStep" hidden></span>
     <label class="fol" id="folL" hidden><input type="checkbox" id="fol" checked> Suivre l'animatrice</label>
     <button id="animBtn" hidden>Connexion animatrice</button>
     <button id="endBtn" hidden>Terminer le direct</button>
@@ -219,7 +253,7 @@ body.haspilot{padding-bottom:90px}
 <!-- MÉTÉO -->
 <section class="view" id="v-meteo">
   <div class="band"><div class="wrap grid2">
-    <div>
+    <div id="wxPick">
       <h1>Quel temps fait‑il sur votre préparation ?</h1>
       <p>Choisissez la météo qui ressemble le plus à votre état d'esprit face au volet 2, puis ajoutez un mot.</p>
       <div class="wx" id="wx"></div>
@@ -281,7 +315,7 @@ body.haspilot{padding-bottom:90px}
         </g>
       </svg>
       <div class="say" id="say" aria-live="polite"></div></div>
-      <div id="grpSky" class="gsky" hidden><h2>Le ciel du groupe</h2><div class="wxc" id="wxCount2"></div><div class="tiles2" id="skyTiles"></div></div>
+      <div id="grpSky" class="gsky" hidden><h2>Le ciel du groupe <small id="skyN"></small></h2><p class="hint" style="margin-top:0">Flashez le QR code, choisissez votre météo et un mot : votre icône apparaît ici.</p><div class="wxc" id="wxCount2"></div><div class="tiles2" id="skyTiles"></div></div>
     </div>
   </div></div>
 
@@ -301,7 +335,10 @@ body.haspilot{padding-bottom:90px}
     <div id="lowSky">
       <h2>Le ciel du groupe</h2>
       <div id="manualCloud">
-      <p>Pour l'animatrice : collez ici les mots reçus dans le chat (séparés par des virgules ou des retours à la ligne). Les mots repris plusieurs fois grossissent.</p>
+      <p>Pour l'animatrice : cliquez sur la météo annoncée par chaque participant, elle s'ajoute au ciel.</p>
+      <div class="wxadd" id="wxAdd"></div>
+      <div class="tiles2" id="manTiles" style="margin:12px 0"></div>
+      <p>Et collez ici les mots reçus dans le chat (séparés par des virgules). Les mots repris plusieurs fois grossissent.</p>
       <textarea id="groupWords" placeholder="Collez les mots du chat ici"></textarea>
       <div class="row" style="margin:10px 0"><button id="cloudDemo">Exemple</button><button id="cloudClear">Effacer</button></div>
       </div>
@@ -332,14 +369,15 @@ body.haspilot{padding-bottom:90px}
   <div class="band jeu"><div class="wrap grid2" style="align-items:start">
     <div>
       <h1>Jeu : Avancé ou Expert ?</h1>
-      <p>Chaque phrase vient de la grille de descripteurs du jury. À quel niveau correspond‑elle ? Idéal à faire en groupe : chacun répond dans le chat avant de cliquer.</p>
+      <p id="qIntro">Chaque phrase vient de la grille de descripteurs du jury. À quel niveau correspond‑elle ? Idéal à faire en groupe : chacun répond dans le chat avant de cliquer.</p>
       <div class="row"><span class="big" id="qScore">0/0</span><span class="hint">bonnes réponses</span></div>
       <p class="hint" style="margin-top:1em">Astuce : à Expert, on ne fait plus seulement pour soi, on organise, on forme, on accompagne les autres.</p>
     </div>
     <div class="quiz">
+      <p class="qwait" id="qWait" hidden></p>
       <div class="hint" id="qComp"></div>
       <div class="qtext" id="qText"></div>
-      <div class="row"><button class="pri" id="qA">Avancé</button><button class="pri" id="qE">Expert</button><button id="qN">Phrase suivante</button></div>
+      <div class="row qbtns"><button class="pri" id="qA">Avancé</button><button class="pri" id="qE">Expert</button><button id="qN">Phrase suivante</button></div>
       <div class="fb" id="qFb" aria-live="polite"></div>
       <div id="qLive" hidden><div class="tally" id="tally"></div><div class="row" style="margin-top:8px" id="qOwn"><button id="qRev">Révéler la réponse</button></div></div>
     </div>
@@ -630,7 +668,7 @@ const TRAME=[["1. Mes choix","Ce que j'ai décidé et pourquoi : objectifs, orga
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='capexpert-v1';
-const blank=()=>({tl:{},rep:'',wx:'',mot:'',group:'',lv:{},sits:[{},{},{}],cur:0,chosen:-1,ck:{},themes:[],proj:false});
+const blank=()=>({gwx:[],tl:{},rep:'',wx:'',mot:'',group:'',lv:{},sits:[{},{},{}],cur:0,chosen:-1,ck:{},themes:[],proj:false});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
 if(window.claude?.hot?.data?.S)S=Object.assign(blank(),window.claude.hot.data.S);
@@ -640,8 +678,9 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const copy=async(txt,m)=>{try{await navigator.clipboard.writeText(txt);toast(m)}catch(e){toast('Copie refusée : sélectionnez le texte à la main')}};
 
 /* routing */
+const follows=()=>typeof L!=='undefined'&&L.on&&!L.owner;
 const VIEWS=['meteo','niveaux','jeu','positionnement','preuves','dossier','oral','timeline','synthese'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'meteo';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='synthese')synth();L.route(v);if(v==='preuves'||v==='meteo')requestAnimationFrame(()=>{p1.fit();p2.fit()});window.scrollTo(0,0)}
+function route(){if(follows()&&L.st.v&&VIEWS.includes(L.st.v)&&location.hash.slice(1)!==L.st.v){location.hash=L.st.v;return}const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'meteo';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='synthese')synth();L.route(v);if(v==='preuves'||v==='meteo')requestAnimationFrame(()=>{p1.fit();p2.fit()});window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* projection */
@@ -662,7 +701,9 @@ const ICW={
 };
 const wxIcon=(k,cls='wxi')=>ICW[k]?`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICW[k]}</svg>`:'';
 /* météo */
-$('wx').innerHTML=W.map(w=>`<button data-k="${w.k}" aria-pressed="false">${wxIcon(w.k)}<div><b>${w.n}</b><span>${w.s}</span></div></button>`).join('');
+const WXI0=Object.fromEntries(W.map(w=>[w.k,w.n]));
+const SHN={soleil:"Soleil",eclaircie:"Éclaircie",nuages:"Nuages",pluie:"Pluie",orage:"Orage",brouillard:"Brouillard",arcenciel:"Arc‑en‑ciel"};
+$('wx').innerHTML=W.map(w=>`<button data-k="${w.k}" aria-pressed="false" title="${w.s}">${wxIcon(w.k)}<b>${SHN[w.k]||w.n}</b></button>`).join('');
 function paintWx(){
  const w=W.find(x=>x.k===S.wx)||W[1];
  $('sk1').setAttribute('stop-color',w.sky[0]);$('sk2').setAttribute('stop-color',w.sky[1]);
@@ -686,6 +727,9 @@ function paintCloud(){
  $('cloud').innerHTML=e.length?e.sort(()=>0).map(([w,n],i)=>`<span style="font-size:${(1+1.6*(n-1)/Math.max(1,mx-1)*(mx>1?1:0)).toFixed(2)}rem;color:${CCOL[i%CCOL.length]}">${esc(w)}</span>`).join(''):'<span class="hint" style="font-family:inherit;font-weight:400">Les mots du groupe apparaîtront ici.</span>';
 }
 $('groupWords').value=S.group||'';
+$('wxAdd').innerHTML=W.map(w=>`<button data-k="${w.k}" aria-label="Ajouter : ${w.n}" title="${w.n}">${wxIcon(w.k,'')}</button>`).join('')+'<button id="wxUndo">Annuler</button>';
+function paintManSky(){const o=Object.fromEntries(W.map((w,i)=>[w.k,i]));$('manTiles').innerHTML=(S.gwx||[]).slice().sort((a,b)=>o[a]-o[b]).map(k=>`<div>${wxIcon(k,'')}${esc(WXI0[k]||'')}</div>`).join('')}
+$('wxAdd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.gwx=S.gwx||[];if(b.id==='wxUndo')S.gwx.pop();else S.gwx.push(b.dataset.k);paintManSky();save()});
 $('groupWords').addEventListener('input',e=>{S.group=e.target.value;paintCloud();save()});
 $('cloudDemo').addEventListener('click',()=>{S.group='curieux, stressée, curieux, motivée, perdu, curieux, motivée, débordé, confiante, brouillard, motivée';$('groupWords').value=S.group;paintCloud();save()});
 $('cloudClear').addEventListener('click',()=>{S.group='';$('groupWords').value='';paintCloud();save()});
@@ -722,14 +766,15 @@ const p2=Pad($('pad2'),$('tools2'),'capexpert-dessin2',false);
 
 /* quiz */
 let qi=null,qs=[0,0],qDone=false,myVote=null,revealed=false;
-function showQ(k){qi={c:C[k>>1],e:!!(k&1)};qDone=false;myVote=null;revealed=false;$('qComp').textContent='Compétence '+qi.c.id+' · '+qi.c.t;$('qText').textContent='« '+qi.c.L[qi.e?3:2]+' »';$('qFb').className='fb'}
+function showQ(k){qi={c:C[k>>1],e:!!(k&1)};qDone=false;myVote=null;revealed=false;$('qA').classList.remove('picked');$('qE').classList.remove('picked');$('qComp').textContent='Compétence '+qi.c.id+' · '+qi.c.t;$('qText').textContent='« '+qi.c.L[qi.e?3:2]+' »';$('qFb').className='fb'}
 const newQ=()=>showQ(Math.floor(Math.random()*32));
 function feedback(e){revealed=true;const fb=$('qFb');const ok=e===qi.e;
  if(e!==null){qs[1]++;if(ok)qs[0]++;$('qScore').textContent=qs[0]+'/'+qs[1]}
  fb.className='fb '+(e===null||ok?'ok':'ko');fb.textContent=(e===null?'':ok?'Bien vu ! ':'Pas tout à fait. ')+'C\'est le niveau '+(qi.e?'Expert':'Avancé')+'. '+(qi.e?'L\'autre niveau, Avancé, dit : « '+qi.c.L[2]+' »':'Le niveau Expert ajoute : « '+qi.c.L[3]+' »')}
-function ans(e){if(qDone)return;qDone=true;myVote=e;
- if(L.on){L.vote(e);if(!revealed){const fb=$('qFb');fb.className='fb ok';fb.textContent='Vote enregistré : '+(e?'Expert':'Avancé')+'. La réponse arrive quand l\'animatrice la révèle.'}return}
+function ans(e){if(qDone)return;if(L.on&&!Number.isInteger(L.st.qk))return;qDone=true;myVote=e;$('qA').classList.toggle('picked',!e);$('qE').classList.toggle('picked',!!e);
+ if(L.on){L.vote(e);if(!revealed){const fb=$('qFb');fb.className='fb ok';fb.textContent='Vote enregistré : '+(e?'Expert':'Avancé')+'. La réponse arrive quand l\'animatrice la révèle.'}paintQuizMode();return}
  feedback(e)}
+const _fb=feedback;feedback=function(e){_fb(e);if(typeof L!=='undefined')paintQuizMode()};
 $('qA').addEventListener('click',()=>ans(false));$('qE').addEventListener('click',()=>ans(true));
 $('qN').addEventListener('click',()=>{if(L.on&&L.owner)L.nextQ();else newQ()});
 $('qRev').addEventListener('click',()=>L.reveal());
@@ -850,7 +895,7 @@ $('wipe').addEventListener('click',()=>{$('wipeBox').style.display='block'});
 $('wipeNo').addEventListener('click',()=>{$('wipeBox').style.display='none'});
 $('wipeGo').addEventListener('click',()=>{S=blank();save();p1.reset();p2.reset();refresh();synth();$('wipeBox').style.display='none';toast('Tout est effacé')});
 
-function refresh(){paintTl();setProj();paintWx();$('mot').value=S.mot||'';$('groupWords').value=S.group||'';paintCloud();paintPos();loadSit();paintCk();paintThemes()}
+function refresh(){paintManSky();paintTl();setProj();paintWx();$('mot').value=S.mot||'';$('groupWords').value=S.group||'';paintCloud();paintPos();loadSit();paintCk();paintThemes()}
 
 
 /* timeline */
@@ -894,7 +939,7 @@ const L={on:false,owner:false,db:null,st:{},sondage:{},meteo:{},votes:{},pos:{},
  pushPos(){if(!this.on)return;clearTimeout(this.t2);this.t2=setTimeout(()=>{this.db.doc('pos/'+DEV).set({lv:S.lv}).catch(e=>this.err(e))},700)}
 };
 function applyState(){const st=L.st;
- if(!L.owner&&$('fol').checked&&st.v&&VIEWS.includes(st.v)&&location.hash.slice(1)!==st.v)location.hash=st.v;
+ if(!L.owner&&st.v&&VIEWS.includes(st.v)&&location.hash.slice(1)!==st.v)location.hash=st.v;
  if(Number.isInteger(st.qk)&&st.qr!==L.lastQr){L.lastQr=st.qr;showQ(st.qk)}
  if(st.rev&&!revealed&&qi)feedback(L.owner?null:myVote);
  if(Number.isInteger(st.oq)&&st.oq!==L.lastOq&&Q[st.oq]){L.lastOq=st.oq;showOral(st.oq)}
@@ -904,11 +949,18 @@ function paintGroupSky(){if(!L.on)return;
  const chips=W.filter(w=>n[w.k]).map(w=>`<span>${wxIcon(w.k,'')} ${esc(w.n)} × ${n[w.k]}</span>`).join('');
  $('wxCount').innerHTML=chips;$('wxCount2').innerHTML=chips;
  const order=Object.fromEntries(W.map((w,i)=>[w.k,i]));
- $('skyTiles').innerHTML=ms.filter(m=>WXI[m.wx]).sort((a,b)=>order[a.wx]-order[b.wx]).map(m=>`<div>${wxIcon(m.wx,'')}${esc(String(m.mot||'').trim()||WXI[m.wx])}</div>`).join('')||'<p class="hint">Les météos arrivent ici dès que les participants répondent.</p>';
+ $('skyTiles').innerHTML=ms.filter(m=>WXI[m.wx]).sort((a,b)=>order[a.wx]-order[b.wx]).map(m=>`<div>${wxIcon(m.wx,'')}<span>${esc(String(m.mot||'').trim()||WXI[m.wx])}</span></div>`).join('')||'<p class="hint">Les météos arrivent ici dès que les participants répondent.</p>';
+ const nb=ms.filter(m=>WXI[m.wx]).length;$('skyN').textContent=nb?'· '+nb+' participant'+(nb>1?'s':''):'';
  const f={};ms.forEach(m=>{const k=String(m.mot||'').trim().toLowerCase();if(k)f[k]=(f[k]||0)+1});
  const e=Object.entries(f).sort((a,b)=>b[1]-a[1]);const mx=e.length?e[0][1]:1;const o=[];e.forEach((x,i)=>i%2?o.push(x):o.unshift(x));
  $('cloud').innerHTML=o.length?o.map(([w,c],i)=>`<span style="font-size:${(1.1+1.9*c/mx).toFixed(2)}rem;color:${CCOL[i%CCOL.length]}">${esc(w)}</span>`).join(''):'<span class="hint" style="font-family:inherit;font-weight:400">Les mots du groupe apparaîtront ici.</span>'}
-function paintTally(){if(!L.on){$('qLive').hidden=true;return}
+function paintQuizMode(){const on=L.on,own=on&&L.owner,par=on&&!L.owner,has=Number.isInteger(L.st.qk);
+ const q=$('v-jeu');q.classList.toggle('qown',own);q.classList.toggle('qpar',par);
+ $('qIntro').textContent=own?'Cliquez sur « Lancer une phrase » : elle s\'affiche sur les téléphones, chacun vote Avancé ou Expert, vous voyez le décompte puis vous révélez la réponse.':par?'Une phrase de la grille du jury s\'affiche. Votez sur votre téléphone : Avancé ou Expert ? L\'animatrice révèle ensuite la réponse.':'Chaque phrase vient de la grille de descripteurs du jury. À quel niveau correspond‑elle ? Idéal à faire en groupe : chacun répond dans le chat avant de cliquer.';
+ $('qN').textContent=own?(has?'Phrase suivante':'Lancer une phrase'):'Phrase suivante';
+ const wait=on&&!has;$('qWait').hidden=!wait;$('qWait').textContent=own?'Aucune phrase lancée pour l\'instant.':'En attente de la première phrase de l\'animatrice…';
+ ['qComp','qText'].forEach(i=>$(i).hidden=wait);$('qA').hidden=$('qE').hidden=wait||own;$('qA').disabled=$('qE').disabled=par&&(qDone||revealed)}
+function paintTally(){paintQuizMode();if(!L.on){$('qLive').hidden=true;return}
  const r=L.st.qr||0;const vs=Object.values(L.votes).filter(v=>v.r===r);const a=vs.filter(v=>v.a==='A').length,e=vs.length-a;
  $('qLive').hidden=!(L.owner||L.st.rev);$('qOwn').hidden=!L.owner;
  const row=(n,c,col)=>`<div class="bar"><b>${n}</b><div class="track"><i style="width:${vs.length?c/vs.length*100:0}%;background:${col}"></i></div><span>${c}</span></div>`;
@@ -925,7 +977,7 @@ function paintGroupPos(){if(!(L.on&&L.owner)){$('grp').hidden=true;return}$('grp
   return`<div class="bar"><b>${c.id}</b><div class="track" title="${esc(c.t)}"><i style="width:${m*25}%;background:${D[c.d][1]}"></i></div><span class="hint">${ex} Expert</span></div>`}).join('')}
 async function resetGroup(){
  qs=[0,0];$('qScore').textContent='0/0';
- if(!(L.linked&&L.owner)){S.group='';$('groupWords').value='';paintCloud();save();toast('Ciel du groupe et score du jeu remis à zéro');return}
+ if(!(L.linked&&L.owner)){S.group='';S.gwx=[];paintManSky();$('groupWords').value='';paintCloud();save();toast('Ciel du groupe et score du jeu remis à zéro');return}
  if(L.db.reset){L.db.reset();toast('Nouvelle session : réponses du groupe remises à zéro');return}
  for(const [col,o] of [['sondage',L.sondage],['meteo',L.meteo],['votes',L.votes],['pos',L.pos]])for(const id of Object.keys(o)){try{await L.db.doc(col+'/'+id).delete()}catch(x){L.err(x);return}}
  toast('Réponses du groupe effacées')}
@@ -941,6 +993,8 @@ $('pPrev').addEventListener('click',()=>goStep(-1));$('pNext').addEventListener(
 $('pQr').addEventListener('click',()=>$('qrBtn').click());
 addEventListener('keydown',e=>{if($('pilot').hidden||e.target.closest('input,textarea,select,canvas')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goStep(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goStep(-1)}});
 addEventListener('hashchange',paintPilot);
+function paintStep(){const f=follows();$('pStep').hidden=!f;if(!f)return;const v=VIEWS.includes(L.st.v)?L.st.v:location.hash.slice(1),i=Math.max(0,VIEWS.indexOf(v));$('pStep').textContent='Étape '+(i+1)+'/'+VIEWS.length+' · '+(NAVT[VIEWS[i]]||'')}
+addEventListener('hashchange',()=>{if(typeof L!=='undefined')paintStep()});
 
 /* QR code */
 let qrDone=false;
@@ -955,15 +1009,7 @@ $('fol').addEventListener('change',()=>{if($('fol').checked)applyState()});
 /* ---- Firebase (version hébergée, GitHub Pages…) ----
    Collez ici la configuration de votre application web Firebase (Console Firebase > Paramètres du projet > Vos applications) ; elle doit contenir databaseURL (Realtime Database).
    Laissez null pour une application 100 % personnelle, sans direct. */
-const FIREBASE_CONFIG={
-  apiKey:"AIzaSyC0F4oKM5CJfS0EADr0v_ZckBWIIHaN0Ts",
-  authDomain:"operation-ia-d0dc3.firebaseapp.com",
-  databaseURL:"https://operation-ia-d0dc3-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"operation-ia-d0dc3",
-  storageBucket:"operation-ia-d0dc3.firebasestorage.app",
-  messagingSenderId:"35373951609",
-  appId:"1:35373951609:web:7dc1d98be605f6028742a8"
-};
+const FIREBASE_CONFIG=null;
 const FIREBASE_SESSION='webinaire'; /* changez ce nom pour repartir d'une session vide */
 try{if(new URLSearchParams(location.search).has('nouveaucode'))localStorage.removeItem('capexpert-code')}catch(e){}
 const loadJs=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
@@ -1007,7 +1053,8 @@ function liveUi(){const off=!!L.st.off;
  $('liveTxt').textContent=L.owner?(off?'Direct en pause · vous pilotez':'En direct · vous pilotez'):(L.on?'En direct':'Mode personnel');
  $('folL').hidden=L.owner||!L.on;$('manualCloud').hidden=L.on;$('liveCloudTxt').hidden=!L.on;
  $('endBtn').hidden=!L.owner;$('endBtn').textContent=off?'Reprendre le direct':'Terminer le direct';
- const ownLive=L.owner&&L.linked;$('grpSky').hidden=!ownLive;$('sceneBox').hidden=ownLive;$('lowSky').hidden=L.on;paintPilot()}
+ document.body.classList.toggle('follow',follows());paintStep();
+ const ownLive=L.owner&&L.linked;$('grpSky').hidden=!ownLive;$('v-meteo').classList.toggle('ownsky',!!ownLive);$('sceneBox').hidden=ownLive;$('lowSky').hidden=L.on;paintPilot()}
 $('endBtn').addEventListener('click',()=>L.set({off:!L.st.off}));
 async function startLive(db,owner){
  L.db=db;L.owner=owner;L.on=true;L.linked=true;liveUi();
@@ -1019,6 +1066,7 @@ async function startLive(db,owner){
   if(!L.ready){L.ready=true;if(L.owner){const p=Object.assign({v:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'meteo'},L.pend);L.pend={};L.set(p)}}
   if(L.on&&!was){L.pushMeteo();if(Object.keys(S.lv).length)L.pushPos();if(S.rep)L.pushRep()}
   if(!L.on){paintCloud();paintTally();paintGroupPos();paintPoll()}
+  if(L.on!==was&&!L.owner&&!L.on)toast('Fin du direct : vous pouvez maintenant naviguer librement');
   if(L.on)applyState()},()=>{});
  paintGroupSky();paintTally();paintGroupPos();paintPoll();
  L.pushMeteo();if(Object.keys(S.lv).length)L.pushPos();if(S.rep)L.pushRep();
