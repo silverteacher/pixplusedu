@@ -222,6 +222,16 @@ body.follow .strip a,body.follow #tl a,body.follow .view a[href^="#"]{display:no
 #v-jeu.qown .row:has(#qScore){display:none}
 @media(max-width:600px){#v-jeu.qpar #qIntro+.row+.hint{display:none}#v-jeu.qpar h1{font-size:1.6rem}}
 #v-jeu.qown #qN{font-size:1.1rem;background:var(--ink);color:#fff}
+
+/* carte de preuves simplifiée */
+details.more{margin-top:1em;border-top:1px dashed #d5dbe6;padding-top:.6em}
+details.more summary{cursor:pointer;font-weight:700;color:var(--sky)}
+.trow{display:flex;align-items:center;gap:10px;margin:.5em 0}
+.tdom{flex:0 0 40%;overflow-wrap:anywhere;font-size:.88rem;font-weight:700;line-height:1.2}
+.trow .tiles{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.trow .tile{min-height:0;padding:6px 10px;border-radius:10px}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:#eef1f6;vertical-align:-1px;border:1px solid #d5dbe6}
+.lg.on{background:var(--grass);border:0}.lg.sel{background:var(--sky);border:0}
 </style>
 </head>
 <body>
@@ -412,42 +422,43 @@ body.follow .strip a,body.follow #tl a,body.follow .view a[href^="#"]{display:no
 <section class="view" id="v-preuves">
   <div class="band"><div class="wrap">
     <h1>Ma carte de preuves</h1>
-    <p>Décrivez jusqu'à trois situations réellement vécues (séance de classe ou action de formation), puis reliez‑les aux compétences qu'elles démontrent. Choisissez ensuite celle qui portera votre dossier.</p>
-    <div class="note"><b>À garder en tête :</b> le jury juge <b>une seule séance</b>, en situation, avec des traces de ce que les élèves (ou les stagiaires) ont réellement fait. Il ne note pas chaque compétence, il regarde la situation dans son ensemble.</div>
+    <p>Une séance réellement vécue, quatre questions, et les compétences qu'elle montre. Le jury juge <b>une seule séance</b> : gardez la meilleure pour le dossier.</p>
   </div></div>
   <div class="band" style="padding-top:0"><div class="wrap side">
     <div>
       <div class="sitbar" id="sitbar"></div>
       <div class="card">
-        <label for="s_titre">Titre de la situation</label>
+        <label for="s_titre">Ma séance en une ligne</label>
         <input type="text" id="s_titre" data-f="titre" placeholder="Par exemple : Enquête sur une fausse information en CM2">
-        <label for="s_contexte">Contexte <span class="hint">niveau, discipline, effectif, matériel, durée</span></label>
-        <textarea id="s_contexte" data-f="contexte"></textarea>
-        <label for="s_obj">Objectifs et démarche pédagogique</label>
-        <textarea id="s_obj" data-f="obj"></textarea>
-        <label for="s_outils">Outils et ressources mobilisés <span class="hint">et pourquoi ceux‑là</span></label>
-        <textarea id="s_outils" data-f="outils"></textarea>
-        <label for="s_div">Prise en compte de la diversité des publics</label>
-        <textarea id="s_div" data-f="div"></textarea>
-        <label for="s_traces">Traces des élèves ou stagiaires <span class="hint">liens, captures, productions, résultats</span></label>
-        <textarea id="s_traces" data-f="traces"></textarea>
-        <label for="s_ecarts">Écarts, imprévus et ajustements</label>
-        <textarea id="s_ecarts" data-f="ecarts"></textarea>
-        <label for="s_coll">Dynamique collective <span class="hint">ce que j'ai partagé, avec qui, comment j'ai accompagné des collègues</span></label>
-        <textarea id="s_coll" data-f="coll"></textarea>
-        <label>Compétences démontrées par cette situation</label>
+        <label for="s_obj">1. Qu'ai‑je fait avec le numérique, et pourquoi ?</label>
+        <textarea id="s_obj" data-f="obj" rows="3"></textarea>
+        <label for="s_traces">2. Qu'ont produit les élèves ? <span class="hint">traces, liens, captures</span></label>
+        <textarea id="s_traces" data-f="traces" rows="3"></textarea>
+        <label for="s_ecarts">3. Qu'est‑ce que j'ai ajusté ou changerais ?</label>
+        <textarea id="s_ecarts" data-f="ecarts" rows="3"></textarea>
+        <label for="s_coll">4. Qu'ai‑je partagé avec mes collègues ? <span class="hint">c'est ce qui fait Expert</span></label>
+        <textarea id="s_coll" data-f="coll" rows="3"></textarea>
+        <details class="more"><summary>Plus de détails (facultatif)</summary>
+        <label for="s_contexte">Contexte <span class="hint">niveau, discipline, effectif, durée</span></label>
+        <textarea id="s_contexte" data-f="contexte" rows="2"></textarea>
+        <label for="s_outils">Outils et ressources</label>
+        <textarea id="s_outils" data-f="outils" rows="2"></textarea>
+        <label for="s_div">Diversité des élèves</label>
+        <textarea id="s_div" data-f="div" rows="2"></textarea>
+        </details>
+        <label>Compétences montrées <span class="hint">touchez pour cocher</span></label>
         <div class="cchips" id="cchips"></div>
         <div class="row" style="margin-top:16px"><button class="pri" id="chooseSit">Choisir cette situation pour mon dossier</button><button id="clearSit">Vider cette situation</button></div>
-        <h3 style="margin-top:1.5em">Croquis du dispositif</h3>
-        <p class="hint">Plan de la salle, organisation des groupes, enchaînement des temps : dessinez ce que le jury doit se représenter.</p>
+        <details class="more" id="sketchD"><summary>Croquis du dispositif (facultatif)</summary>
         <div class="tools" id="tools2"></div>
         <canvas class="padc" id="pad2" aria-label="Croquis du dispositif"></canvas>
+        </details>
       </div>
     </div>
     <div class="sticky">
       <div class="card">
         <h2>Couverture</h2>
-        <p class="hint">En vert : compétences reliées à au moins une situation. En bleu : celles de la situation choisie pour le dossier.</p>
+        <p class="hint"><span class="lg on"></span> prouvée &nbsp; <span class="lg sel"></span> dans la séance retenue &nbsp; <span class="lg"></span> sans preuve</p>
         <div id="tiles"></div>
         <div id="gaps"></div>
       </div>
@@ -819,19 +830,20 @@ function loadSit(){const s=sit();F.forEach(f=>{document.querySelector(`[data-f="
 function paintChips(){const s=sit();s.comps=s.comps||[];$('cchips').innerHTML=C.map(c=>`<button data-c="${c.id}" aria-pressed="${s.comps.includes(c.id)}" title="${esc(c.t)}">${c.id} ${esc(c.t)}</button>`).join('');paintTiles()}
 function paintTiles(){
  const all=new Set(S.sits.flatMap(s=>s.comps||[]));const ch=new Set(S.chosen>=0?(S.sits[S.chosen]?.comps||[]):[]);
- let h='';for(let d=1;d<=5;d++){h+=`<p class="hint" style="margin:.8em 0 .3em"><b style="color:var(--ink)">${d}. ${D[d][0]}</b></p><div class="tiles">`+C.filter(c=>c.d===d).map(c=>`<div class="tile ${ch.has(c.id)?'sel':all.has(c.id)?'on':''}"><b>${c.id}</b>${esc(c.t)}</div>`).join('')+'</div>'}
+ let h='';for(let d=1;d<=5;d++){h+=`<div class="trow"><span class="tdom">${d}. ${["","Environnement pro","Ressources","Enseigner","Diversité des élèves","Compétences des élèves"][d]}</span><div class="tiles">`+C.filter(c=>c.d===d).map(c=>`<div class="tile ${ch.has(c.id)?'sel':all.has(c.id)?'on':''}" title="${c.id} ${esc(c.t)}"><b>${c.id}</b></div>`).join('')+'</div></div>'}
  $('tiles').innerHTML=h;
  const miss=C.filter(c=>!all.has(c.id));const s=S.chosen>=0?S.sits[S.chosen]:null;let g='';
  if(miss.length)g+=`<div class="note"><b>${miss.length} compétence${miss.length>1?'s':''} sans preuve.</b> Le jury peut vous interroger dessus, par exemple : « ${esc(Q.find(q=>q[0]===MAPT[miss[0].id])[1])} »</div>`;
  if(s&&!(s.coll||'').trim())g+=`<div class="note red"><b>Dimension collective absente</b> dans la situation retenue. À Expert, le jury attend que vous impulsiez une dynamique dans votre établissement.</div>`;
  if(s&&!(s.traces||'').trim())g+=`<div class="note red"><b>Pas encore de traces</b> pour la situation retenue. Ce sont elles qui prouvent ce que les élèves ont fait.</div>`;
  if(S.chosen<0)g+=`<p class="hint" style="margin-top:1em">Aucune situation choisie pour le dossier pour l'instant.</p>`;
- $('gaps').innerHTML=g;
+ $('gaps').innerHTML=g.split('</div>').filter(x=>x.includes('class="note')).reverse()[0]?(g.split('</div>').filter(x=>x.includes('class="note')).reverse()[0]+'</div>'+(S.chosen<0?'<p class="hint" style="margin-top:1em">Aucune situation choisie pour le dossier pour l\'instant.</p>':'')):g;
 }
 $('sitbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;loadSit();save()});
 F.forEach(f=>document.querySelector(`[data-f="${f}"]`).addEventListener('input',e=>{sit()[f]=e.target.value;if(f==='titre')paintSitbar();if(f==='coll'||f==='traces')paintTiles();save()}));
 $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=sit();s.comps=s.comps||[];const i=s.comps.indexOf(b.dataset.c);i<0?s.comps.push(b.dataset.c):s.comps.splice(i,1);b.setAttribute('aria-pressed',i<0);paintTiles();save()});
 $('chooseSit').addEventListener('click',()=>{S.chosen=S.chosen===S.cur?-1:S.cur;loadSit();save()});
+$('sketchD').addEventListener('toggle',()=>{if($('sketchD').open)requestAnimationFrame(()=>p2.fit())});
 let clr=0;$('clearSit').addEventListener('click',e=>{if(!clr){clr=1;e.target.textContent='Cliquez encore pour confirmer';setTimeout(()=>{clr=0;e.target.textContent='Vider cette situation'},2500);return}clr=0;e.target.textContent='Vider cette situation';S.sits[S.cur]={};if(S.chosen===S.cur)S.chosen=-1;loadSit();save()});
 
 /* dossier */
@@ -1093,3 +1105,4 @@ buildComps();nextPrompt();newQ();refresh();paintT();route();paintPilot();
 </script>
 </body>
 </html>
+
